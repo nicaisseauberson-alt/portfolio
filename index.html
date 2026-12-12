@@ -35,7 +35,7 @@
   --display:"Archivo","Arial Black","Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --pad:clamp(16px,4vw,64px);
-  --w:136px;
+  --w:132px;
   --gx:50%;
   color-scheme:dark;
 }
@@ -57,6 +57,11 @@ h1,h2,h3{font-family:var(--display);font-stretch:125%;font-weight:900;line-heigh
 
 /* ===== BARRE SYMÉTRIQUE LIQUID GLASS UNIVERSELLE (TOUS MOBILES & NAVIGATEURS) ===== */
 .bar{position:fixed;top:calc(12px + env(safe-area-inset-top));left:0;right:0;z-index:80;display:flex;justify-content:center;align-items:center;pointer-events:none;padding:0 16px}
+.bar.d{display:flex;justify-content:center;align-items:center;gap:12px}
+@media (min-width:1320px){
+  .bar.d{display:grid;grid-template-columns:1fr auto 1fr;gap:14px}
+  .bar.d::before{content:"";display:block}
+}
 .bar>*{pointer-events:auto}
 
 .nav{
@@ -96,18 +101,18 @@ h1,h2,h3{font-family:var(--display);font-stretch:125%;font-weight:900;line-heigh
 
 .nav .logo{
   font:900 22px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-.01em;color:#fff;
-  padding:0 26px;background:none!important;box-shadow:none!important;
+  padding:0 clamp(14px,1.8vw,24px);background:none!important;box-shadow:none!important;
 }
 .nav .logo i{color:var(--blue);font-style:normal}
 
 /* Symétrie desktop : 3 liens gauche + Logo + 3 liens droite */
 .nav.sym .l,.nav.sym .r{display:grid;grid-template-columns:repeat(3,var(--w))}
 
-/* Pilule Admin flottante à droite sur Desktop pour accès immédiat */
+/* Pilule Admin placée proprement dans la colonne droite sans jamais chevaucher la barre */
 .admin-pill{
-  position:absolute;right:max(18px,2vw);
+  justify-self:start;
   height:46px;padding:0 16px;border-radius:999px;
-  display:inline-flex;align-items:center;gap:7px;
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
   font:600 13px/1 var(--mono);color:var(--accent-light);
   background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(10,108,255,.18));
   -webkit-backdrop-filter:blur(22px) saturate(190%);
@@ -145,8 +150,8 @@ h1,h2,h3{font-family:var(--display);font-stretch:125%;font-weight:900;line-heigh
 @keyframes panelIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
 .panel a{height:46px;justify-content:flex-start;padding:0 18px;font-size:15px;font-weight:500}
 
-@media (max-width:1180px){.bar.d{display:none!important}}
-@media (min-width:1181px){.bar.mo{display:none!important}}
+@media (max-width:1120px){.bar.d{display:none!important}}
+@media (min-width:1121px){.bar.mo{display:none!important}}
 
 /* ===== ACCUEIL & ESPACE ACTUALITÉS À L'ENTRÉE ===== */
 .hero{padding:106px 0 36px}
@@ -177,7 +182,7 @@ h1 span{display:block;color:var(--blue);margin-top:6px}
 .filter-btn:hover{color:#fff;border-color:rgba(255,255,255,.35)}
 .filter-btn.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(10,108,255,.35)}
 
-.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:16px}
 .news-card{
   position:relative;display:flex;flex-direction:column;justify-content:space-between;
   border-radius:16px;overflow:hidden;border:1px solid var(--glass-line);
@@ -189,7 +194,14 @@ h1 span{display:block;color:var(--blue);margin-top:6px}
 .news-cover{height:146px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:12px}
 .news-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
 .news-card:hover .news-cover img{transform:scale(1.06)}
-.news-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,.15) 0%,rgba(2,6,23,.85) 100%)}
+.news-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,.12) 0%,rgba(2,6,23,.82) 100%)}
+.news-emblem{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(2.2rem,3.4vw,3rem);
+  letter-spacing:-.04em;color:rgba(255,255,255,.16);text-transform:uppercase;user-select:none;
+  transition:transform .45s ease,color .3s ease;
+}
+.news-card:hover .news-emblem{transform:scale(1.06);color:rgba(255,255,255,.24)}
 .nc-cine{background:linear-gradient(135deg,#0f172a,#0a6cff 55%,#1e1b4b)}
 .nc-game{background:linear-gradient(135deg,#090d16,#7c3aed 55%,#0284c7)}
 .nc-tech{background:linear-gradient(135deg,#042f4c,#0ea5e9 55%,#020617)}
@@ -850,6 +862,7 @@ textarea.form-control{resize:vertical;min-height:74px}
       isDefault: true,
       category: "cinema",
       date: "Déc. 2026",
+      emblem: "DOOMSDAY",
       title: "Avengers: Doomsday et Dune: Part Three enflamment les salles",
       coverClass: "nc-cine",
       desc: "Le 18 décembre 2026 marque un choc historique au box-office : Robert Downey Jr. incarne Doctor Doom face aux Avengers et X-Men tandis que Denis Villeneuve conclut la saga Dune."
@@ -860,6 +873,7 @@ textarea.form-control{resize:vertical;min-height:74px}
       isDefault: true,
       category: "gaming",
       date: "Nov.–Déc. 2026",
+      emblem: "GTA VI",
       title: "Grand Theft Auto VI (GTA 6) rafle 8 trophées aux Game Awards",
       coverClass: "nc-game",
       desc: "Sorti le 19 novembre sur PS5 et Xbox Series X/S avec 3,79 milliards $ en 24h, GTA 6 est élu Jeu de l'Année 2026. Les premiers correctifs optimisent l'expérience avant le portage PC."
@@ -870,6 +884,7 @@ textarea.form-control{resize:vertical;min-height:74px}
       isDefault: true,
       category: "cinema",
       date: "Déc. 2026",
+      emblem: "SPIDER-MAN",
       title: "Spider-Man en édition étendue & Hunger Games au sommet",
       coverClass: "nc-cine",
       desc: "Tom Holland revient dans Spider-Man: (Brand New) Brand New Day avec des scènes inédites en salles, accompagné par le succès de Hunger Games: Sunrise on the Reaping."
@@ -880,6 +895,7 @@ textarea.form-control{resize:vertical;min-height:74px}
       isDefault: true,
       category: "tech",
       date: "Déc. 2026",
+      emblem: "EDGE · AI",
       title: "Cloud Edge, WebGPU & IA temps réel : le bilan tech 2026",
       coverClass: "nc-tech",
       desc: "Les architectures serverless sur Cloudflare Workers, les shaders 3D WebGPU et les assistants IA locaux transforment le développement d'applications rapides sans serveur central."
@@ -959,11 +975,12 @@ textarea.form-control{resize:vertical;min-height:74px}
         const coverClass = item.coverClass || (cat === "cinema" ? "nc-cine" : cat === "gaming" ? "nc-game" : "nc-tech");
         const imgUrl = item.posterUrl || item.imageUrl || (item.posterFileId ? `/api/files/${item.posterFileId}?inline=1` : "");
 
+        const coverEmblem = item.emblem || (cat === "cinema" ? "CINÉMA" : cat === "gaming" ? "GAMING" : "TECH");
         const card = document.createElement("article");
         card.className = "news-card";
         card.innerHTML = `
           <div class="news-cover ${coverClass}">
-            ${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(item.title)}" loading="lazy">` : ""}
+            ${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(item.title)}" loading="lazy">` : `<div class="news-emblem">${escapeHtml(coverEmblem)}</div>`}
             <span class="news-badge">${catLabel}</span>
           </div>
           <div class="news-body">
