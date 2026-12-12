@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nicaisse Auberson — Ingénieur logiciel, cloud et formateur</title>
-<meta name="description" content="Portfolio de Nicaisse Auberson : architecture logicielle, cloud et DevOps, cybersécurité, cinéma et formation. Fondateur d’Outlook Studio.">
+<title>Nicaisse Auberson — Ingénieur logiciel, cloud, cinéma & actualités</title>
+<meta name="description" content="Portfolio de Nicaisse Auberson : actualités cinéma, gaming et tech, affiches films 2026, architecture logicielle, cloud et fichiers à télécharger. Fondateur d’Outlook Studio.">
 <meta name="author" content="Nicaisse Auberson">
 <meta name="theme-color" content="#020617">
 <link rel="canonical" href="https://auberson.pages.dev/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Nicaisse Auberson — Ingénieur logiciel, cloud et formateur">
-<meta property="og:description" content="Architecture logicielle, cloud, cybersécurité, cinéma et formation. Fondateur d’Outlook Studio.">
+<meta property="og:title" content="Nicaisse Auberson — Logiciel, Cloud, Cinéma & Actualités">
+<meta property="og:description" content="Actualités cinéma & gaming, projets cloud, fichiers en téléchargement direct et Outlook Studio.">
 <meta property="og:url" content="https://auberson.pages.dev/">
 <meta property="og:locale" content="fr_FR">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Nicaisse Auberson","alternateName":"Auberson","url":"https://auberson.pages.dev/","jobTitle":"Ingénieur logiciel","email":"contact@nicaisseauberson.ch","knowsAbout":["Architecture logicielle","Cloud","DevOps","Cybersécurité","JavaScript","Python","Formation professionnelle","Cinéma et 3D"],"founder":{"@type":"Organization","name":"Outlook Studio"}}
+{"@context":"https://schema.org","@type":"Person","name":"Nicaisse Auberson","alternateName":"Auberson","url":"https://auberson.pages.dev/","jobTitle":"Ingénieur logiciel","email":"contact@nicaisseauberson.ch","knowsAbout":["Architecture logicielle","Cloud","DevOps","Cybersécurité","JavaScript","Python","Formation professionnelle","Cinéma et 3D","Jeux vidéo"],"founder":{"@type":"Organization","name":"Outlook Studio"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,11 +35,12 @@
   --display:"Archivo","Arial Black","Helvetica Neue",Arial,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --pad:clamp(16px,4vw,64px);
-  --w:142px;
+  --w:136px;
+  --gx:50%;
   color-scheme:dark;
 }
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:86px;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:400 clamp(15px,1.05vw + 11px,17px)/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
@@ -47,96 +48,234 @@ a{color:inherit;text-decoration:none}
 .mono{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;color:var(--mute)}
 h1,h2,h3{font-family:var(--display);font-stretch:125%;font-weight:900;line-height:.95;letter-spacing:-.02em;text-transform:uppercase}
 
-/* Lueurs d'ambiance */
+/* Lueurs d'ambiance bleues & cyan visibles derrière le verre liquide */
 .glow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
 .glow i{position:absolute;border-radius:50%;filter:blur(95px);will-change:transform}
-.glow i:nth-child(1){width:46vw;height:46vw;background:#0055ff;top:-10vw;right:-8vw;opacity:.32}
-.glow i:nth-child(2){width:40vw;height:40vw;background:#0369a1;top:45vh;left:-10vw;opacity:.25}
-.glow i:nth-child(3){width:32vw;height:32vw;background:#1d4ed8;bottom:-8vw;right:10vw;opacity:.28}
+.glow i:nth-child(1){width:48vw;height:48vw;background:#0a6cff;top:-10vw;right:-8vw;opacity:.34}
+.glow i:nth-child(2){width:42vw;height:42vw;background:#0284c7;top:40vh;left:-12vw;opacity:.26}
+.glow i:nth-child(3){width:34vw;height:34vw;background:#1d4ed8;bottom:-8vw;right:10vw;opacity:.28}
 
-/* ===== BARRE SYMÉTRIQUE LIQUID GLASS ULTRA-NETTE (ZÉRO PIXELISATION) ===== */
-.bar{position:fixed;top:16px;left:0;right:0;z-index:50;display:flex;justify-content:center;pointer-events:none}
+/* ===== BARRE SYMÉTRIQUE LIQUID GLASS UNIVERSELLE (TOUS MOBILES & NAVIGATEURS) ===== */
+.bar{position:fixed;top:calc(12px + env(safe-area-inset-top));left:0;right:0;z-index:80;display:flex;justify-content:center;align-items:center;pointer-events:none;padding:0 16px}
 .bar>*{pointer-events:auto}
+
 .nav{
-  position:relative;display:flex;align-items:center;height:64px;padding:8px;border-radius:999px;color:#fff;
-  font:600 14.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.03em;
-  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.03)),var(--tint,rgba(10,108,255,.22));
-  -webkit-backdrop-filter:blur(18px) saturate(1.85);backdrop-filter:blur(18px) saturate(1.85);
-  /* Bordure anti-aliasing haute résolution sans pixellisation */
-  border:1px solid rgba(255,255,255,.26);
+  position:relative;display:flex;align-items:center;height:62px;padding:7px;border-radius:999px;color:#fff;
+  font:600 14.5px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.025em;
+  background:linear-gradient(180deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.04) 55%,rgba(10,108,255,.14) 100%),rgba(10,20,44,.42);
+  -webkit-backdrop-filter:blur(22px) saturate(190%) brightness(1.08);
+  backdrop-filter:blur(22px) saturate(190%) brightness(1.08);
+  /* Bordure vectorielle anti-aliasing nette, zéro pixellisation */
+  border:1px solid rgba(255,255,255,.28);
   box-shadow:
-    inset 0 1.5px 1px 0 rgba(255,255,255,.65),
-    inset 0 -1px 1px 0 rgba(255,255,255,.14),
-    inset 0 0 20px 0 rgba(255,255,255,.08),
+    inset 0 1.5px 1px 0 rgba(255,255,255,.62),
+    inset 0 -1px 1px 0 rgba(255,255,255,.16),
+    inset 0 0 24px 0 rgba(255,255,255,.08),
     0 18px 44px -12px rgba(0,0,0,.65),
-    0 0 24px -4px rgba(10,108,255,.35);
-  transition:all .25s ease;
+    0 0 28px -4px rgba(10,108,255,.32);
+  transition:background .25s ease,box-shadow .25s ease,border-color .25s ease;
+}
+/* Reflet spéculaire liquide adaptatif compatible Safari iOS, Firefox, Chrome */
+.nav::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(240px 60px at var(--gx,50%) 0%,rgba(255,255,255,.22),transparent 72%);
+  opacity:.85;
 }
 .nav.blue{--tint:rgba(10,108,255,.22)}
 
 .nav a,.nav button{
-  display:flex;align-items:center;justify-content:center;height:48px;padding:0 14px;border:0;border-radius:999px;background:none;
-  color:rgba(255,255,255,.86);font:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;
+  position:relative;z-index:1;
+  display:flex;align-items:center;justify-content:center;height:46px;padding:0 12px;border:0;border-radius:999px;background:none;
+  color:rgba(255,255,255,.88);font:inherit;text-decoration:none;white-space:nowrap;cursor:pointer;
   transition:background .22s ease,color .22s ease,transform .2s ease;
 }
 .nav a:hover{background:rgba(255,255,255,.14);color:#fff}
-.nav a:active{transform:scale(.96)}
+.nav a:active,.nav button:active{transform:scale(.96)}
 .nav a.on{background:rgba(255,255,255,.22);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 10px rgba(0,0,0,.25)}
 .nav a:focus-visible,.nav button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 .nav .logo{
   font:900 22px 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-.01em;color:#fff;
-  padding:0 30px;background:none!important;box-shadow:none!important;
+  padding:0 26px;background:none!important;box-shadow:none!important;
 }
 .nav .logo i{color:var(--blue);font-style:normal}
 
 /* Symétrie desktop : 3 liens gauche + Logo + 3 liens droite */
 .nav.sym .l,.nav.sym .r{display:grid;grid-template-columns:repeat(3,var(--w))}
 
-/* Mobile : conteneur & panneau déroulant */
-.mwrap{position:relative;width:calc(100% - 32px);max-width:380px}
-.nav.m{width:100%;justify-content:space-between;padding:8px 10px}
-.nav.m .logo{padding:0 16px;font-size:20px}
-.nav .burger{width:48px;height:48px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff}
+/* Pilule Admin flottante à droite sur Desktop pour accès immédiat */
+.admin-pill{
+  position:absolute;right:max(18px,2vw);
+  height:46px;padding:0 16px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:7px;
+  font:600 13px/1 var(--mono);color:var(--accent-light);
+  background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(10,108,255,.18));
+  -webkit-backdrop-filter:blur(22px) saturate(190%);
+  backdrop-filter:blur(22px) saturate(190%);
+  border:1px solid rgba(56,189,248,.35);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 28px rgba(0,0,0,.45);
+  cursor:pointer;transition:all .22s ease;
+}
+.admin-pill:hover{background:rgba(10,108,255,.35);color:#fff;border-color:rgba(255,255,255,.5);transform:translateY(-1px)}
+
+/* Mobile : pilule compacte + bouton admin rapide + burger */
+.mwrap{position:relative;width:100%;max-width:410px}
+.nav.m{width:100%;justify-content:space-between;padding:7px 8px 7px 14px}
+.nav.m .logo{padding:0 8px;font-size:20px}
+.m-actions{display:flex;align-items:center;gap:6px;position:relative;z-index:1}
+.nav .m-admin-btn{
+  height:44px;padding:0 12px;border-radius:999px;
+  background:rgba(10,108,255,.22);border:1px solid rgba(56,189,248,.35);
+  color:var(--accent-light);font-size:13px;font-weight:600;gap:5px;
+}
+.nav .burger{width:46px;height:46px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;padding:0}
 .nav .burger svg{width:22px;height:22px}
 
+/* Panneau déroulant mobile avec Liquid Glass complet */
 .panel{
-  display:none;position:absolute;left:0;right:0;top:74px;flex-direction:column;gap:4px;height:auto;
+  display:none;position:absolute;left:0;right:0;top:72px;flex-direction:column;gap:4px;height:auto;
   border-radius:26px;padding:12px;
-  border:1px solid rgba(255,255,255,.26);
-  box-shadow:inset 0 1.5px 1px 0 rgba(255,255,255,.55),0 24px 50px rgba(0,0,0,.75);
+  background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(10,22,50,.72) 100%);
+  -webkit-backdrop-filter:blur(26px) saturate(190%) brightness(1.08);
+  backdrop-filter:blur(26px) saturate(190%) brightness(1.08);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1.5px 1px 0 rgba(255,255,255,.58),inset 0 -1px 1px 0 rgba(255,255,255,.12),0 24px 54px rgba(0,0,0,.78);
 }
-.mwrap.open .panel{display:flex}
-.panel a{height:48px;justify-content:flex-start;padding:0 20px;font-size:15px;font-weight:500}
+.mwrap.open .panel{display:flex;animation:panelIn .22s ease}
+@keyframes panelIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+.panel a{height:46px;justify-content:flex-start;padding:0 18px;font-size:15px;font-weight:500}
 
-@media (max-width:1120px){.bar.d{display:none!important}}
-@media (min-width:1121px){.bar.mo{display:none!important}}
+@media (max-width:1180px){.bar.d{display:none!important}}
+@media (min-width:1181px){.bar.mo{display:none!important}}
 
-/* Accueil & Hero */
-.hero{padding:115px 0 35px}
-.hero .mono{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+/* ===== ACCUEIL & ESPACE ACTUALITÉS À L'ENTRÉE ===== */
+.hero{padding:106px 0 36px}
+.hero .mono{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .live{display:inline-flex;align-items:center;gap:8px}
 .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(10,108,255,.6);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 9px rgba(10,108,255,0)}100%{box-shadow:0 0 0 0 rgba(10,108,255,0)}}
-h1{font-size:clamp(2.4rem,7.2vw,5.6rem);line-height:.96}
+h1{font-size:clamp(2.3rem,6.6vw,5.2rem);line-height:.95}
 h1 span{display:block;color:var(--blue);margin-top:6px}
-.hero .in{opacity:0;transform:translateY(18px);animation:in .8s cubic-bezier(.2,.7,.2,1) forwards}
-.hero .in:nth-child(2){animation-delay:.1s}.hero .in:nth-child(3){animation-delay:.2s}.hero .in:nth-child(4){animation-delay:.3s}
+.hero .in{opacity:0;transform:translateY(16px);animation:in .75s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .in:nth-child(2){animation-delay:.08s}.hero .in:nth-child(3){animation-delay:.16s}.hero .in:nth-child(4){animation-delay:.24s}
 @keyframes in{to{opacity:1;transform:none}}
-.lead{max-width:58ch;margin:18px 0 22px;color:#cbd5e1;font-size:1.02rem}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.lead{max-width:58ch;margin:16px 0 20px;color:#cbd5e1;font-size:1rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .cta{background:var(--blue);color:#fff;padding:10px 20px;border-radius:10px;font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;font-weight:600;transition:transform .2s,background .2s,box-shadow .2s;white-space:nowrap;box-shadow:0 4px 14px rgba(10,108,255,.35)}
 .cta:hover{background:#1d82f8;transform:translateY(-1px);box-shadow:0 6px 20px var(--accent-glow)}
-.ghost{border:1px solid var(--glass-line);padding:10px 20px;border-radius:10px;font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(255,255,255,.05);transition:background .2s,border-color .2s}
+.ghost{border:1px solid var(--glass-line);padding:10px 18px;border-radius:10px;font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgba(255,255,255,.05);transition:background .2s,border-color .2s}
 .ghost:hover{background:rgba(255,255,255,.12);border-color:var(--blue)}
 
-/* Sections */
-section{padding:clamp(45px,6vw,75px) 0;border-top:1px solid var(--line)}
+/* ESPACE ACTUALITÉS (ENTRÉE DU SITE) */
+.news-entry{padding:28px 0 54px;border-top:1px solid var(--line)}
+.news-bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.news-title-wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.flash-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(10,108,255,.18);border:1px solid rgba(56,189,248,.38);font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--accent-light);letter-spacing:.07em}
+.flash-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#38bdf8;box-shadow:0 0 10px #38bdf8}
+.news-filters{display:flex;gap:6px;flex-wrap:wrap}
+.filter-btn{padding:6px 13px;border-radius:999px;border:1px solid var(--glass-line);background:rgba(255,255,255,.04);color:var(--mute);font-family:var(--mono);font-size:.74rem;cursor:pointer;transition:all .2s}
+.filter-btn:hover{color:#fff;border-color:rgba(255,255,255,.35)}
+.filter-btn.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 4px 14px rgba(10,108,255,.35)}
+
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.news-card{
+  position:relative;display:flex;flex-direction:column;justify-content:space-between;
+  border-radius:16px;overflow:hidden;border:1px solid var(--glass-line);
+  background:linear-gradient(180deg,rgba(16,26,52,.62),rgba(8,14,30,.75));
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  cursor:pointer;transition:transform .28s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s;
+}
+.news-card:hover{transform:translateY(-4px);border-color:rgba(56,189,248,.5);box-shadow:0 14px 32px rgba(10,108,255,.22)}
+.news-cover{height:146px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:12px}
+.news-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.news-card:hover .news-cover img{transform:scale(1.06)}
+.news-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,23,.15) 0%,rgba(2,6,23,.85) 100%)}
+.nc-cine{background:linear-gradient(135deg,#0f172a,#0a6cff 55%,#1e1b4b)}
+.nc-game{background:linear-gradient(135deg,#090d16,#7c3aed 55%,#0284c7)}
+.nc-tech{background:linear-gradient(135deg,#042f4c,#0ea5e9 55%,#020617)}
+.news-badge{position:relative;z-index:2;padding:4px 10px;border-radius:6px;background:rgba(2,6,23,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);font-family:var(--mono);font-size:.68rem;font-weight:600;color:var(--accent-light);letter-spacing:.06em}
+.news-body{padding:15px 16px 17px;display:flex;flex-direction:column;flex:1}
+.news-meta{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.7rem;color:var(--mute);margin-bottom:8px}
+.news-body h3{font-size:1.05rem;line-height:1.18;margin-bottom:8px;text-transform:none;font-stretch:110%}
+.news-body p{color:#cbd5e1;font-size:.89rem;line-height:1.45;flex:1}
+.news-more{margin-top:12px;font-family:var(--mono);font-size:.72rem;color:var(--accent-light);display:inline-flex;align-items:center;gap:5px}
+
+/* Sections générales */
+section{padding:clamp(46px,6vw,78px) 0;border-top:1px solid var(--line)}
 .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:clamp(22px,3.5vw,38px);flex-wrap:wrap}
 h2{font-size:clamp(1.8rem,4.8vw,3.4rem)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:clamp(14px,2vw,22px)}
 
-/* Cartes */
+/* ===== SECTION CINÉMA : AFFICHES RECTANGULAIRES VERTICALES (2:3) ===== */
+.cinema-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));
+  gap:clamp(14px,2vw,22px);
+}
+@media (max-width:520px){
+  .cinema-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+}
+.poster-card{
+  position:relative;aspect-ratio:2/3;border-radius:16px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.22);
+  background:#071024;
+  cursor:pointer;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  box-shadow:0 14px 34px rgba(0,0,0,.6);
+  transition:transform .38s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;
+}
+.poster-card:hover{
+  transform:translateY(-6px) scale(1.015);
+  border-color:rgba(56,189,248,.6);
+  box-shadow:0 22px 45px rgba(10,108,255,.28),0 0 24px rgba(56,189,248,.2);
+}
+.poster-bg{position:absolute;inset:0;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.poster-card:hover .poster-bg{transform:scale(1.07)}
+.poster-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.poster-scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(2,6,23,.25) 0%,rgba(2,6,23,.08) 38%,rgba(2,6,23,.82) 72%,rgba(2,6,23,.97) 100%);
+}
+/* Reflet brillant type verre sur l'affiche verticale */
+.poster-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(125deg,rgba(255,255,255,.18) 0%,transparent 36%,transparent 100%);
+  opacity:.55;transition:opacity .3s;
+}
+.poster-card:hover::after{opacity:.95}
+.poster-top{
+  position:absolute;top:10px;left:10px;right:10px;z-index:3;
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+}
+.poster-badge{
+  padding:4px 9px;border-radius:999px;
+  background:rgba(2,6,23,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.24);
+  font-family:var(--mono);font-size:.66rem;font-weight:700;letter-spacing:.06em;color:#38bdf8;text-transform:uppercase;
+}
+.poster-year{
+  padding:4px 8px;border-radius:999px;background:rgba(10,108,255,.78);
+  font-family:var(--mono);font-size:.65rem;font-weight:700;color:#fff;
+}
+.poster-info{position:relative;z-index:3;padding:14px 14px 15px}
+.poster-info h3{font-size:clamp(.98rem,1.5vw,1.18rem);line-height:1.08;color:#fff;margin-bottom:6px}
+.poster-genre{font-family:var(--mono);font-size:.68rem;color:#94a3b8;display:block;margin-bottom:6px}
+.poster-desc-mini{font-size:.78rem;color:#cbd5e1;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* Thèmes visuels d'affiches verticales cinématographiques (sans image externe fragile) */
+.art-doomsday{background:radial-gradient(circle at 50% 28%,rgba(34,197,94,.45),transparent 52%),radial-gradient(circle at 50% 62%,rgba(16,185,129,.22),transparent 65%),linear-gradient(175deg,#041c13 0%,#062c22 45%,#020617 100%)}
+.art-dune3{background:radial-gradient(circle at 50% 30%,rgba(245,158,11,.52),transparent 52%),radial-gradient(circle at 30% 70%,rgba(234,88,12,.28),transparent 60%),linear-gradient(175deg,#3b1804 0%,#1f0d02 52%,#020617 100%)}
+.art-spiderman{background:radial-gradient(circle at 50% 30%,rgba(239,68,68,.5),transparent 52%),radial-gradient(circle at 75% 65%,rgba(10,108,255,.45),transparent 58%),linear-gradient(175deg,#2c0711 0%,#0a1938 55%,#020617 100%)}
+.art-hungergames{background:radial-gradient(circle at 50% 26%,rgba(251,146,60,.55),transparent 50%),radial-gradient(circle at 50% 58%,rgba(239,68,68,.26),transparent 60%),linear-gradient(175deg,#431407 0%,#1c0a04 52%,#020617 100%)}
+.art-odyssey{background:radial-gradient(circle at 50% 32%,rgba(56,189,248,.46),transparent 52%),radial-gradient(circle at 20% 70%,rgba(14,165,233,.25),transparent 60%),linear-gradient(175deg,#082f49 0%,#0c1936 55%,#020617 100%)}
+.art-hailmary{background:radial-gradient(circle at 50% 28%,rgba(129,140,248,.5),transparent 52%),radial-gradient(circle at 70% 65%,rgba(56,189,248,.3),transparent 55%),linear-gradient(175deg,#1e1b4b 0%,#09112e 55%,#020617 100%)}
+.poster-emblem{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:68px;
+  font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(3.2rem,6vw,4.6rem);
+  letter-spacing:-.05em;color:rgba(255,255,255,.16);text-align:center;line-height:.85;user-select:none;
+}
+
+/* Cartes Projets & Fichiers */
 .card{position:relative;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--glass-line);background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
 .card:hover{transform:translateY(-4px);border-color:rgba(10,108,255,.45);box-shadow:0 12px 30px rgba(10,108,255,.18)}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(10,108,255,.18),transparent 65%);opacity:0;transition:opacity .3s}
@@ -157,7 +296,7 @@ h2{font-size:clamp(1.8rem,4.8vw,3.4rem)}
 .dl-action{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:7px 14px;border-radius:7px;background:rgba(10,108,255,.15);border:1px solid rgba(10,108,255,.35);color:var(--accent-light);font-family:var(--mono);font-size:.75rem;font-weight:600;transition:all .2s}
 .dl-action:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
 
-.rv{opacity:0;transform:translateY(36px) scale(.98);filter:blur(8px);transition:opacity .7s,transform .8s cubic-bezier(.2,.7,.2,1),filter .7s}
+.rv{opacity:0;transform:translateY(30px) scale(.98);filter:blur(6px);transition:opacity .65s,transform .75s cubic-bezier(.2,.7,.2,1),filter .65s}
 .rv.show{opacity:1;transform:none;filter:none}
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,56px)}
@@ -179,28 +318,49 @@ h2{font-size:clamp(1.8rem,4.8vw,3.4rem)}
 footer{border-top:1px solid var(--line);padding:22px 0 calc(22px + env(safe-area-inset-bottom))}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 
-/* MODAL ADMINISTRATEUR */
+/* MODALS (ADMIN & LECTURE FILM / ACTUALITÉ) */
 .modal-overlay{position:fixed;inset:0;background:rgba(2,6,23,.85);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);z-index:999;display:none;align-items:center;justify-content:center;padding:16px}
 .modal-overlay.active{display:flex}
-.modal-box{width:100%;max-width:540px;background:rgba(10,16,28,.95);border:1px solid rgba(10,108,255,.4);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.85),0 0 35px rgba(10,108,255,.25);overflow:hidden;animation:modalIn .3s ease}
+.modal-box{width:100%;max-width:560px;background:rgba(10,16,28,.96);border:1px solid rgba(10,108,255,.4);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.85),0 0 35px rgba(10,108,255,.25);overflow:hidden;animation:modalIn .25s ease}
 @keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:none}}
-.modal-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
-.modal-head h3{font-size:1.15rem;color:var(--accent-light);display:flex;align-items:center;gap:8px}
-.modal-close{background:none;border:none;color:var(--mute);font-size:1.6rem;cursor:pointer;line-height:1;padding:0}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+.modal-head h3{font-size:1.1rem;color:var(--accent-light);display:flex;align-items:center;gap:8px}
+.modal-close{background:none;border:none;color:var(--mute);font-size:1.6rem;cursor:pointer;line-height:1;padding:0 4px}
 .modal-close:hover{color:#fff}
-.modal-body{padding:20px;max-height:80vh;overflow-y:auto}
-.form-group{margin-bottom:16px}
-.form-group label{display:block;font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;color:var(--mute);margin-bottom:6px}
+.modal-body{padding:20px;max-height:82vh;overflow-y:auto}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;color:var(--mute);margin-bottom:6px}
 .form-control{width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--glass-line);background:rgba(255,255,255,.05);color:#fff;font-family:inherit;font-size:.9rem}
 .form-control:focus{outline:none;border-color:var(--blue);box-shadow:0 0 10px rgba(10,108,255,.3)}
-textarea.form-control{resize:vertical;min-height:75px}
-.admin-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto;padding-bottom:6px}
-.admin-tab-btn{padding:7px 12px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid transparent;color:var(--mute);font-family:var(--mono);font-size:.74rem;cursor:pointer;white-space:nowrap}
-.admin-tab-btn.active{background:rgba(10,108,255,.2);border-color:var(--blue);color:#fff}
+textarea.form-control{resize:vertical;min-height:74px}
+.file-drop{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:16px;border-radius:10px;border:1.5px dashed rgba(56,189,248,.45);
+  background:rgba(10,108,255,.08);text-align:center;cursor:pointer;transition:all .2s;
+}
+.file-drop:hover{background:rgba(10,108,255,.16);border-color:#38bdf8}
+.file-drop input{display:none}
+.file-drop-name{font-family:var(--mono);font-size:.74rem;color:var(--accent-light);word-break:break-all}
+.admin-tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto;padding-bottom:8px}
+.admin-tab-btn{padding:7px 12px;border-radius:7px;background:rgba(255,255,255,.04);border:1px solid transparent;color:var(--mute);font-family:var(--mono);font-size:.72rem;cursor:pointer;white-space:nowrap}
+.admin-tab-btn.active{background:rgba(10,108,255,.24);border-color:var(--blue);color:#fff}
 .btn-submit{width:100%;background:var(--blue);color:#fff;border:none;padding:12px;border-radius:8px;font-family:var(--mono);font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(10,108,255,.35)}
 .btn-submit:hover{background:#1d82f8;box-shadow:0 6px 20px var(--accent-glow)}
-.admin-badge{display:inline-block;padding:3px 10px;border-radius:4px;font-family:var(--mono);font-size:.7rem;background:rgba(10,108,255,.2);color:var(--accent-light);margin-bottom:12px}
-.admin-item-delete{background:#ef4444;color:#fff;border:none;padding:3px 8px;border-radius:4px;font-size:.68rem;cursor:pointer;margin-top:6px;font-family:var(--mono)}
+.btn-submit:disabled{opacity:.6;cursor:wait}
+.admin-badge{display:inline-block;padding:3px 10px;border-radius:4px;font-family:var(--mono);font-size:.7rem;background:rgba(10,108,255,.2);color:var(--accent-light);margin-bottom:10px}
+.kv-banner{padding:10px 12px;border-radius:8px;font-size:.78rem;line-height:1.45;margin-bottom:14px;font-family:var(--mono)}
+.kv-ok{background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.35);color:#6ee7b7}
+.kv-warn{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.4);color:#fcd34d}
+.admin-item-delete{
+  position:relative;z-index:5;background:#ef4444;color:#fff;border:none;padding:4px 9px;border-radius:5px;
+  font-size:.68rem;cursor:pointer;margin-top:8px;font-family:var(--mono);font-weight:600;
+}
+.poster-card .admin-item-delete{position:absolute;top:42px;right:10px;margin:0}
+
+/* Détail modal film / actualité */
+.detail-poster{width:170px;aspect-ratio:2/3;border-radius:12px;overflow:hidden;flex-shrink:0;border:1px solid rgba(255,255,255,.2);position:relative}
+.detail-flex{display:flex;gap:18px;align-items:flex-start}
+@media (max-width:520px){.detail-flex{flex-direction:column;align-items:center;text-align:center}}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -216,29 +376,34 @@ textarea.form-control{resize:vertical;min-height:75px}
 <div class="bar d">
   <nav class="nav sym blue" aria-label="Navigation principale">
     <div class="l">
+      <a href="#actualites">Actualités</a>
       <a href="#projets">Projets</a>
       <a href="#cinema">Cinéma</a>
-      <a href="#fichiers">Fichiers</a>
     </div>
     <a class="logo" href="#top">AUBERSON<i>.</i></a>
     <div class="r">
-      <a href="#profil">Profil</a>
+      <a href="#fichiers">Fichiers</a>
       <a href="#studio">Outlook Studio</a>
       <a href="#contact">Contact</a>
     </div>
   </nav>
+  <button class="admin-pill" id="desktop-admin-btn" aria-label="Ouvrir l'espace administrateur">🔒 Admin</button>
 </div>
 
-<!-- ===== BARRE COMPACTE LIQUID GLASS : MOBILE ===== -->
+<!-- ===== BARRE COMPACTE LIQUID GLASS : MOBILE (TOUS TÉLÉPHONES) ===== -->
 <div class="bar mo">
   <div class="mwrap">
     <nav class="nav m blue" aria-label="Navigation principale">
       <a class="logo" href="#top">AUBERSON<i>.</i></a>
-      <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
-      </button>
+      <div class="m-actions">
+        <button class="m-admin-btn" id="mobile-admin-quick" aria-label="Espace Administrateur">🔒 Admin</button>
+        <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg>
+        </button>
+      </div>
     </nav>
     <div class="nav panel blue">
+      <a href="#actualites">Actualités</a>
       <a href="#projets">Projets</a>
       <a href="#cinema">Cinéma</a>
       <a href="#fichiers">Fichiers</a>
@@ -255,14 +420,34 @@ textarea.form-control{resize:vertical;min-height:75px}
   <div class="wrap">
     <p class="mono in"><span class="live" id="live-status-text">Disponible pour de nouveaux projets</span><span id="live-location-text">Port-au-Prince, Haïti</span></p>
     <h1 class="in">Nicaisse<br>Auberson.<span>Logiciel, cloud, formation.</span></h1>
-    <p class="lead in">J’ai conçu des architectures logicielles, administré des systèmes et formé des équipes. Je fonde aujourd’hui Outlook Studio, où je partage code, sécurité, cinéma et 3D temps réel.</p>
+    <p class="lead in">J’ai conçu des architectures logicielles, administré des systèmes et formé des équipes. Je fonde aujourd’hui Outlook Studio : actualités cinéma & gaming, projets cloud, 3D temps réel et fichiers en accès direct.</p>
     <div class="row in">
-      <a class="cta" href="#projets">Voir les projets</a>
+      <a class="cta" href="#actualites">Actualités à la une</a>
+      <a class="ghost" href="#cinema">Nouveaux films</a>
       <a class="ghost" href="#fichiers">Télécharger fichiers</a>
       <a class="ghost" href="#contact">Me contacter</a>
     </div>
   </div>
 </div>
+
+<!-- ===== ESPACE ACTUALITÉS À L'ENTRÉE DU SITE ===== -->
+<section id="actualites" class="news-entry">
+  <div class="wrap">
+    <div class="news-bar">
+      <div class="news-title-wrap">
+        <span class="flash-pill">À LA UNE · DÉC. 2026</span>
+        <h2>Actualités</h2>
+      </div>
+      <div class="news-filters" role="tablist" aria-label="Filtrer les actualités">
+        <button class="filter-btn active" data-filter="all">Tout</button>
+        <button class="filter-btn" data-filter="cinema">🎬 Cinéma</button>
+        <button class="filter-btn" data-filter="gaming">🎮 Gaming</button>
+        <button class="filter-btn" data-filter="tech">⚡ Tech</button>
+      </div>
+    </div>
+    <div class="news-grid" id="news-grid"></div>
+  </div>
+</section>
 
 <!-- SECTION PROJETS -->
 <section id="projets">
@@ -280,37 +465,14 @@ textarea.form-control{resize:vertical;min-height:75px}
   </div>
 </section>
 
-<!-- SECTION CINÉMA -->
+<!-- ===== SECTION CINÉMA : SORTIES RÉCENTES & AFFICHES VERTICALES ===== -->
 <section id="cinema">
   <div class="wrap">
-    <div class="head"><h2>Cinéma & 3D</h2><span class="mono">Création audiovisuelle & temps réel</span></div>
-    <div class="grid" id="cinema-grid">
-      <div class="card rv">
-        <div class="art a6"><span class="tag">3D & CGI</span><b>CIN</b></div>
-        <div class="body">
-          <h3>Démos Cinématiques <em>2026</em></h3>
-          <p>Mise en scène virtuelle, rendu temps réel avec éclairage Lumen et environnements réalistes.</p>
-          <span class="mono">Unreal Engine · Blender</span>
-        </div>
-      </div>
-      <div class="card rv">
-        <div class="art a3"><span class="tag">Montage</span><b>VFX</b></div>
-        <div class="body">
-          <h3>Post-Production & Montage <em>2025</em></h3>
-          <p>Étalonnage dynamique, colorimétrie cinématographique et habillage sonore pour productions vidéo.</p>
-          <span class="mono">DaVinci Resolve · 4K HDR</span>
-        </div>
-      </div>
-      <div class="card rv">
-        <div class="art a1"><span class="tag">Scénario</span><b>DOC</b></div>
-        <div class="body">
-          <h3>Écriture & Réalisation <em>2025</em></h3>
-          <p>Conception narrative, storyboarding et documentation technique pour projets multimédias.</p>
-          <span class="mono">Storytelling · Réalisation</span>
-        </div>
-      </div>
+    <div class="head">
+      <h2>Cinéma & Sorties</h2>
+      <span class="mono">Nouveautés 2026 · Cliquez sur une affiche</span>
     </div>
-    <div class="grid" id="custom-cinema-container" style="margin-top:20px"></div>
+    <div class="cinema-grid" id="cinema-grid"></div>
   </div>
 </section>
 
@@ -369,9 +531,9 @@ textarea.form-control{resize:vertical;min-height:75px}
 <section id="studio" class="studio">
   <div class="wrap">
     <div class="head"><h2>Outlook Studio</h2><span class="mono">Mon espace de partage</span></div>
-    <a href="#fichiers"><strong>Astuces tech</strong><span>Commandes, optimisation et sécurité au quotidien.</span></a>
+    <a href="#actualites"><strong>Actualités Tech & Jeux</strong><span>Suivi des sorties majeures, cinéma et innovations.</span></a>
     <a href="#fichiers"><strong>Code et scripts</strong><span>PowerShell, Python et JavaScript prêts à l’emploi.</span></a>
-    <a href="#cinema"><strong>Gaming, 3D & Cinéma</strong><span>Moteurs temps réel, graphismes et démos.</span></a>
+    <a href="#cinema"><strong>Cinéma & 3D</strong><span>Sorties en salles, affiches et moteurs temps réel.</span></a>
     <a href="#fichiers"><strong>Documents & Fichiers</strong><span>Cours, guides PDF et ressources à télécharger.</span></a>
   </div>
 </section>
@@ -399,6 +561,17 @@ textarea.form-control{resize:vertical;min-height:75px}
   </div>
 </footer>
 
+<!-- MODAL DÉTAIL FILM / ACTUALITÉ -->
+<div class="modal-overlay" id="detail-modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="detail-modal-title">Détails</h3>
+      <button class="modal-close" id="detail-modal-close" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="modal-body" id="detail-modal-body"></div>
+  </div>
+</div>
+
 <!-- MODAL ESPACE ADMINISTRATEUR SÉCURISÉ -->
 <div class="modal-overlay" id="admin-modal">
   <div class="modal-box">
@@ -407,40 +580,148 @@ textarea.form-control{resize:vertical;min-height:75px}
       <button class="modal-close" id="admin-modal-close" aria-label="Fermer">&times;</button>
     </div>
     <div class="modal-body">
-      <!-- ÉCRAN 1 : CONNEXION SÉCURISÉE -->
+      <!-- ÉCRAN 1 : CONNEXION -->
       <div id="admin-login-view">
         <span class="admin-badge">Accès Réservé à Nicaisse Auberson</span>
-        <p style="color:#94a3b8;font-size:.88rem;margin-bottom:16px">Entrez votre nom et votre code secret pour ajouter ou modifier des projets, fichiers et réalisations cinéma en direct via Cloudflare.</p>
+        <p style="color:#94a3b8;font-size:.88rem;margin-bottom:14px">Entrez votre nom et votre code secret pour ajouter films, actualités, fichiers ou projets directement sur Cloudflare.</p>
         <div class="form-group">
           <label for="admin-name">Nom complet</label>
           <input type="text" id="admin-name" class="form-control" value="Nicaisse Auberson" placeholder="Votre nom">
         </div>
         <div class="form-group">
           <label for="admin-code">Code secret d'administration</label>
-          <input type="password" id="admin-code" class="form-control" placeholder="Entrez votre code secret (ex. 2026)">
+          <input type="password" id="admin-code" class="form-control" placeholder="Entrez votre code secret">
         </div>
         <button class="btn-submit" id="admin-login-btn">Déverrouiller l'administration</button>
         <p id="admin-login-error" style="color:#f87171;font-size:.78rem;margin-top:10px;display:none;font-family:var(--mono)"></p>
       </div>
 
-      <!-- ÉCRAN 2 : TABLEAU DE BORD D'AJOUT EN DIRECT -->
+      <!-- ÉCRAN 2 : TABLEAU DE BORD -->
       <div id="admin-dashboard-view" style="display:none">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
           <span class="admin-badge">Connecté : <strong id="admin-active-user">Nicaisse Auberson</strong></span>
           <button id="admin-logout-btn" style="background:none;border:none;color:var(--mute);cursor:pointer;font-family:var(--mono);font-size:.72rem">Déconnexion</button>
         </div>
 
+        <div id="kv-status-banner" class="kv-banner kv-warn" style="display:none"></div>
+
         <div class="admin-tabs">
-          <button class="admin-tab-btn active" data-tab="tab-project">+ Nouveau Projet</button>
-          <button class="admin-tab-btn" data-tab="tab-cinema">+ Cinéma & 3D</button>
-          <button class="admin-tab-btn" data-tab="tab-file">+ Nouveau Fichier</button>
-          <button class="admin-tab-btn" data-tab="tab-status">Statut en direct</button>
+          <button class="admin-tab-btn active" data-tab="tab-cinema">+ Film (Cinéma)</button>
+          <button class="admin-tab-btn" data-tab="tab-news">+ Actualité</button>
+          <button class="admin-tab-btn" data-tab="tab-file">+ Fichier (Upload)</button>
+          <button class="admin-tab-btn" data-tab="tab-project">+ Projet</button>
+          <button class="admin-tab-btn" data-tab="tab-status">Statut</button>
         </div>
 
-        <!-- ONGLET AJOUT PROJET -->
-        <div class="admin-tab-content" id="tab-project">
+        <!-- ONGLET 1 : AJOUT FILM (CINÉMA VERTICAL) -->
+        <div class="admin-tab-content" id="tab-cinema">
           <div class="form-group">
-            <label>Titre du projet</label>
+            <label>Titre du film *</label>
+            <input type="text" id="c-title" class="form-control" placeholder="Ex: Avengers: Doomsday, Avatar 4...">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div class="form-group">
+              <label>Sortie / Année</label>
+              <input type="text" id="c-year" class="form-control" value="Déc. 2026" placeholder="Ex: Déc. 2026">
+            </div>
+            <div class="form-group">
+              <label>Badge</label>
+              <input type="text" id="c-badge" class="form-control" value="EN SALLES" placeholder="Ex: EN SALLES, IMAX">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Genre & Réalisateur</label>
+            <input type="text" id="c-format" class="form-control" placeholder="Ex: Action · Sci-Fi · Anthony & Joe Russo">
+          </div>
+          <div class="form-group">
+            <label>Affiche verticale (Importer une image depuis votre appareil)</label>
+            <label class="file-drop" for="c-poster-file">
+              <span>🖼️ Choisir une image d'affiche (optionnel)</span>
+              <span class="file-drop-name" id="c-poster-name">Aucun fichier sélectionné</span>
+              <input type="file" id="c-poster-file" accept="image/*">
+            </label>
+          </div>
+          <div class="form-group">
+            <label>Ou lien direct vers l'affiche (Optionnel)</label>
+            <input type="url" id="c-poster-url" class="form-control" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label>Synopsis / Avis</label>
+            <textarea id="c-desc" class="form-control" placeholder="Résumé du film, casting, note..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Lien bande-annonce ou fiche (Optionnel)</label>
+            <input type="url" id="c-link" class="form-control" placeholder="https://...">
+          </div>
+          <button class="btn-submit" id="btn-add-cinema">Publier le film sur tous les appareils</button>
+        </div>
+
+        <!-- ONGLET 2 : AJOUT ACTUALITÉ -->
+        <div class="admin-tab-content" id="tab-news" style="display:none">
+          <div class="form-group">
+            <label>Catégorie</label>
+            <select id="n-cat" class="form-control">
+              <option value="cinema">🎬 Cinéma</option>
+              <option value="gaming">🎮 Gaming / Jeux vidéo</option>
+              <option value="tech">⚡ Technologie & IA</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Titre de l'actualité *</label>
+            <input type="text" id="n-title" class="form-control" placeholder="Ex: Nouveau trailer, sortie jeu...">
+          </div>
+          <div class="form-group">
+            <label>Date</label>
+            <input type="text" id="n-date" class="form-control" value="Décembre 2026">
+          </div>
+          <div class="form-group">
+            <label>Image d'illustration (Importer depuis votre appareil)</label>
+            <label class="file-drop" for="n-img-file">
+              <span>📷 Choisir une image (optionnel)</span>
+              <span class="file-drop-name" id="n-img-name">Aucune image sélectionnée</span>
+              <input type="file" id="n-img-file" accept="image/*">
+            </label>
+          </div>
+          <div class="form-group">
+            <label>Résumé / Article complet</label>
+            <textarea id="n-desc" class="form-control" placeholder="Rédigez l'actualité..."></textarea>
+          </div>
+          <button class="btn-submit" id="btn-add-news">Publier l'actualité à l'entrée du site</button>
+        </div>
+
+        <!-- ONGLET 3 : AJOUT FICHIER (UPLOAD RÉEL) -->
+        <div class="admin-tab-content" id="tab-file" style="display:none">
+          <div class="form-group">
+            <label>Sélectionner n'importe quel fichier (PDF, ZIP, script, image, doc... jusqu'à 20 Mo)</label>
+            <label class="file-drop" for="f-upload-input">
+              <span>📁 Toucher pour choisir un fichier sur votre téléphone / PC</span>
+              <span class="file-drop-name" id="f-upload-name">Aucun fichier sélectionné</span>
+              <input type="file" id="f-upload-input">
+            </label>
+          </div>
+          <div class="form-group">
+            <label>Nom affiché du fichier *</label>
+            <input type="text" id="f-title" class="form-control" placeholder="Ex: Guide DevOps 2026">
+          </div>
+          <div class="form-group">
+            <label>Badge / Format</label>
+            <input type="text" id="f-type" class="form-control" placeholder="Ex: PDF, ZIP, PS1, APK">
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea id="f-desc" class="form-control" placeholder="Ce que contient ce fichier..."></textarea>
+          </div>
+          <div class="form-group">
+            <label>Ou lien externe direct (si fichier > 20 Mo)</label>
+            <input type="text" id="f-link" class="form-control" placeholder="https://... (optionnel si fichier importé)">
+          </div>
+          <button class="btn-submit" id="btn-add-file">Envoyer et publier le fichier</button>
+        </div>
+
+        <!-- ONGLET 4 : AJOUT PROJET -->
+        <div class="admin-tab-content" id="tab-project" style="display:none">
+          <div class="form-group">
+            <label>Titre du projet *</label>
             <input type="text" id="p-title" class="form-control" placeholder="Ex: Plateforme Cloud AI">
           </div>
           <div class="form-group">
@@ -455,55 +736,13 @@ textarea.form-control{resize:vertical;min-height:75px}
             <textarea id="p-desc" class="form-control" placeholder="Présentation du projet..."></textarea>
           </div>
           <div class="form-group">
-            <label>Technologies (séparées par un point)</label>
+            <label>Technologies</label>
             <input type="text" id="p-tech" class="form-control" placeholder="Ex: Python · Cloudflare · Docker">
           </div>
           <button class="btn-submit" id="btn-add-project">Publier le projet en direct</button>
         </div>
 
-        <!-- ONGLET AJOUT CINÉMA -->
-        <div class="admin-tab-content" id="tab-cinema" style="display:none">
-          <div class="form-group">
-            <label>Titre de l'œuvre / Démo</label>
-            <input type="text" id="c-title" class="form-control" placeholder="Ex: Court-métrage ou Scène 3D">
-          </div>
-          <div class="form-group">
-            <label>Format / Catégorie</label>
-            <input type="text" id="c-format" class="form-control" placeholder="Ex: Unreal 5 · Montage 4K">
-          </div>
-          <div class="form-group">
-            <label>Description</label>
-            <textarea id="c-desc" class="form-control" placeholder="Détails techniques, rôle, matériel..."></textarea>
-          </div>
-          <div class="form-group">
-            <label>Lien vidéo ou fichier (Optionnel)</label>
-            <input type="url" id="c-link" class="form-control" placeholder="https://...">
-          </div>
-          <button class="btn-submit" id="btn-add-cinema">Publier dans Cinéma</button>
-        </div>
-
-        <!-- ONGLET AJOUT FICHIER -->
-        <div class="admin-tab-content" id="tab-file" style="display:none">
-          <div class="form-group">
-            <label>Nom du document / Fichier</label>
-            <input type="text" id="f-title" class="form-control" placeholder="Ex: Guide DevOps 2026">
-          </div>
-          <div class="form-group">
-            <label>Extension / Type</label>
-            <input type="text" id="f-type" class="form-control" placeholder="Ex: PDF, ZIP, PS1">
-          </div>
-          <div class="form-group">
-            <label>Description du fichier</label>
-            <textarea id="f-desc" class="form-control" placeholder="Ce que contient ce fichier..."></textarea>
-          </div>
-          <div class="form-group">
-            <label>Lien ou nom du fichier téléchargeable</label>
-            <input type="text" id="f-link" class="form-control" placeholder="Ex: downloads/mon-fichier.pdf ou URL directe">
-          </div>
-          <button class="btn-submit" id="btn-add-file">Ajouter le fichier à télécharger</button>
-        </div>
-
-        <!-- ONGLET STATUT -->
+        <!-- ONGLET 5 : STATUT -->
         <div class="admin-tab-content" id="tab-status" style="display:none">
           <div class="form-group">
             <label>Texte du statut en haut de page</label>
@@ -520,209 +759,468 @@ textarea.form-control{resize:vertical;min-height:75px}
   </div>
 </div>
 
-<!-- MOTEUR CLOUDFLARE NATIVE & GESTION ADMIN -->
+<!-- ===== DONNÉES INITIALES, MOTEUR CLOUDFLARE & ADMIN ===== -->
 <script>
 (function(){
-  const STORAGE_KEY = "auberson_portfolio_custom_v1";
+  const STORAGE_KEY = "auberson_portfolio_custom_v2";
+  let kvBound = false;
+  let activeNewsFilter = "all";
+
+  // Films récents intégrés (Fin 2026) — format affiche verticale 2:3
+  const DEFAULT_MOVIES = [
+    {
+      id: "def_doomsday",
+      type: "cinema",
+      isDefault: true,
+      title: "Avengers: Doomsday",
+      year: "Déc. 2026",
+      badge: "ÉVÉNEMENT",
+      format: "Action · Sci-Fi · Marvel",
+      artClass: "art-doomsday",
+      emblem: "DOOM",
+      desc: "Sorti le 18 décembre 2026. Réalisé par Anthony & Joe Russo, ce chapitre réunit Avengers, X-Men et Quatre Fantastiques face à Doctor Doom (Robert Downey Jr.)."
+    },
+    {
+      id: "def_dune3",
+      type: "cinema",
+      isDefault: true,
+      title: "Dune: Part Three",
+      year: "Déc. 2026",
+      badge: "EN SALLES",
+      format: "Sci-Fi · Denis Villeneuve",
+      artClass: "art-dune3",
+      emblem: "DUNE III",
+      desc: "Sorti le 18 décembre 2026. La conclusion de la trilogie de Denis Villeneuve adaptée de Dune Messiah, avec Timothée Chalamet, Zendaya et Robert Pattinson."
+    },
+    {
+      id: "def_spiderman",
+      type: "cinema",
+      isDefault: true,
+      title: "Spider-Man: Brand New Day",
+      year: "Déc. 2026",
+      badge: "VERSION LONGUE",
+      format: "Action · MCU · Tom Holland",
+      artClass: "art-spiderman",
+      emblem: "SPIDER",
+      desc: "Le retour événement au cinéma en décembre 2026 avec l'édition spéciale étendue (Brand New) Brand New Day et de nouvelles séquences inédites."
+    },
+    {
+      id: "def_hungergames",
+      type: "cinema",
+      isDefault: true,
+      title: "Hunger Games: Sunrise on the Reaping",
+      year: "Nov. 2026",
+      badge: "NOUVEAU",
+      format: "Action · Dystopie · F. Lawrence",
+      artClass: "art-hungergames",
+      emblem: "50TH",
+      desc: "Sorti le 20 novembre 2026. Plongée dans les 50e Hunger Games et la jeunesse de Haymitch Abernathy au cœur de l'arène la plus impitoyable de Panem."
+    },
+    {
+      id: "def_odyssey",
+      type: "cinema",
+      isDefault: true,
+      title: "The Odyssey",
+      year: "2026",
+      badge: "IMAX 70MM",
+      format: "Épopée · Christopher Nolan",
+      artClass: "art-odyssey",
+      emblem: "ODYSSEY",
+      desc: "L'épopée mythologique réalisée par Christopher Nolan et tournée intégralement en caméras IMAX nouvelle génération."
+    },
+    {
+      id: "def_hailmary",
+      type: "cinema",
+      isDefault: true,
+      title: "Project Hail Mary",
+      year: "2026",
+      badge: "SCI-FI",
+      format: "Espace · Lord & Miller",
+      artClass: "art-hailmary",
+      emblem: "HAIL",
+      desc: "Adapté du roman culte avec Ryan Gosling : un astronaute se réveille seul à des années-lumière de la Terre pour sauver le Soleil."
+    }
+  ];
+
+  // Actualités d'entrée (Cinéma, Gaming, Technologie — Décembre 2026)
+  const DEFAULT_NEWS = [
+    {
+      id: "news_doomsday_dune",
+      type: "news",
+      isDefault: true,
+      category: "cinema",
+      date: "Déc. 2026",
+      title: "Avengers: Doomsday et Dune: Part Three enflamment les salles",
+      coverClass: "nc-cine",
+      desc: "Le 18 décembre 2026 marque un choc historique au box-office : Robert Downey Jr. incarne Doctor Doom face aux Avengers et X-Men tandis que Denis Villeneuve conclut la saga Dune."
+    },
+    {
+      id: "news_gta6",
+      type: "news",
+      isDefault: true,
+      category: "gaming",
+      date: "Nov.–Déc. 2026",
+      title: "Grand Theft Auto VI (GTA 6) rafle 8 trophées aux Game Awards",
+      coverClass: "nc-game",
+      desc: "Sorti le 19 novembre sur PS5 et Xbox Series X/S avec 3,79 milliards $ en 24h, GTA 6 est élu Jeu de l'Année 2026. Les premiers correctifs optimisent l'expérience avant le portage PC."
+    },
+    {
+      id: "news_spiderman_hg",
+      type: "news",
+      isDefault: true,
+      category: "cinema",
+      date: "Déc. 2026",
+      title: "Spider-Man en édition étendue & Hunger Games au sommet",
+      coverClass: "nc-cine",
+      desc: "Tom Holland revient dans Spider-Man: (Brand New) Brand New Day avec des scènes inédites en salles, accompagné par le succès de Hunger Games: Sunrise on the Reaping."
+    },
+    {
+      id: "news_tech_edge",
+      type: "news",
+      isDefault: true,
+      category: "tech",
+      date: "Déc. 2026",
+      title: "Cloud Edge, WebGPU & IA temps réel : le bilan tech 2026",
+      coverClass: "nc-tech",
+      desc: "Les architectures serverless sur Cloudflare Workers, les shaders 3D WebGPU et les assistants IA locaux transforment le développement d'applications rapides sans serveur central."
+    }
+  ];
+
   function getLocalItems(){
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch(e){ return []; }
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch{ return []; }
   }
   function saveLocalItems(items){
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch{}
   }
 
-  async function fetchCloudflareItems(){
+  function escapeHtml(str){
+    if(!str) return "";
+    return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  function formatBytes(bytes){
+    if(!bytes) return "";
+    if(bytes < 1024) return bytes + " o";
+    if(bytes < 1048576) return (bytes / 1024).toFixed(1) + " Ko";
+    return (bytes / 1048576).toFixed(1) + " Mo";
+  }
+
+  // CHARGEMENT DEPUIS CLOUDFLARE
+  async function syncFromCloudflare(){
     try {
-      const res = await fetch("/api/items");
+      const res = await fetch("/api/items", { cache: "no-store" });
       if(res.ok){
         const data = await res.json();
-        if(data && Array.isArray(data.items) && data.items.length > 0){
+        kvBound = Boolean(data.kvBound);
+        updateKvBanner();
+        if(data.status){
+          if(data.status.text) document.getElementById("live-status-text").textContent = data.status.text;
+          if(data.status.location) document.getElementById("live-location-text").textContent = data.status.location;
+        }
+        if(kvBound && Array.isArray(data.items)){
           saveLocalItems(data.items);
-          renderItems(data.items);
+          renderAll(data.items);
           return;
         }
       }
-    } catch(err){
-      console.log("Lecture API Cloudflare : mode local actif");
-    }
-    renderItems(getLocalItems());
+    } catch{}
+    updateKvBanner();
+    renderAll(getLocalItems());
   }
 
-  function renderItems(items){
-    const pContainer = document.getElementById("custom-projects-container");
-    const cContainer = document.getElementById("custom-cinema-container");
-    const fContainer = document.getElementById("custom-files-container");
-    if(pContainer) pContainer.innerHTML = "";
-    if(cContainer) cContainer.innerHTML = "";
-    if(fContainer) fContainer.innerHTML = "";
+  function updateKvBanner(){
+    const banner = document.getElementById("kv-status-banner");
+    if(!banner) return;
+    banner.style.display = "block";
+    if(kvBound){
+      banner.className = "kv-banner kv-ok";
+      banner.innerHTML = "✅ <strong>Synchronisation Cloudflare KV active :</strong> Tout film, fichier ou actualité publié ici apparaît automatiquement sur tous les appareils.";
+    } else {
+      banner.className = "kv-banner kv-warn";
+      banner.innerHTML = "⚠️ <strong>Stockage KV non lié sur Cloudflare :</strong> Vos ajouts restent locaux à cet appareil tant que le KV <code>PORTFOLIO_KV</code> n'est pas connecté dans Cloudflare Pages (Settings &gt; Bindings &gt; Add &gt; KV namespace <code>PORTFOLIO_KV</code>).";
+    }
+  }
 
+  function renderAll(customItems){
     const isAdmin = sessionStorage.getItem("auberson_admin_logged") === "true";
 
-    items.forEach(item => {
-      const card = document.createElement("div");
-      card.className = "card show";
-      card.style.opacity = "1";
-      card.style.transform = "none";
-      card.style.filter = "none";
+    // 1. ACTUALITÉS (Personnalisées d'abord + Actualités 2026 intégrées)
+    const newsGrid = document.getElementById("news-grid");
+    if(newsGrid){
+      const allNews = customItems.filter(i => i.type === "news").concat(DEFAULT_NEWS);
+      const filtered = activeNewsFilter === "all"
+        ? allNews
+        : allNews.filter(n => (n.category || "tech").toLowerCase() === activeNewsFilter);
 
-      let deleteBtnHtml = isAdmin ? `<button class="admin-item-delete" data-id="${item.id}">Supprimer</button>` : "";
+      newsGrid.innerHTML = "";
+      filtered.forEach(item => {
+        const cat = (item.category || "tech").toLowerCase();
+        const catLabel = cat === "cinema" ? "🎬 Cinéma" : cat === "gaming" ? "🎮 Gaming" : "⚡ Tech";
+        const coverClass = item.coverClass || (cat === "cinema" ? "nc-cine" : cat === "gaming" ? "nc-game" : "nc-tech");
+        const imgUrl = item.posterUrl || item.imageUrl || (item.posterFileId ? `/api/files/${item.posterFileId}?inline=1` : "");
 
-      if(item.type === "project" && pContainer){
+        const card = document.createElement("article");
+        card.className = "news-card";
         card.innerHTML = `
-          <div class="art a1"><span class="tag">${escapeHtml(item.cat || 'Projet')}</span><b>${escapeHtml((item.title||'PR').substring(0,3).toUpperCase())}</b></div>
-          <div class="body">
-            <h3>${escapeHtml(item.title)} <em>${escapeHtml(item.year || '2026')}</em></h3>
+          <div class="news-cover ${coverClass}">
+            ${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(item.title)}" loading="lazy">` : ""}
+            <span class="news-badge">${catLabel}</span>
+          </div>
+          <div class="news-body">
+            <div class="news-meta">
+              <span>${escapeHtml(item.date || "Déc. 2026")}</span>
+              <span>${item.isDefault ? "Sélection 2026" : "Publié par Admin"}</span>
+            </div>
+            <h3>${escapeHtml(item.title)}</h3>
             <p>${escapeHtml(item.desc)}</p>
-            <span class="mono">${escapeHtml(item.tech || 'Cloud · Code')}</span>
-            ${deleteBtnHtml}
+            <span class="news-more">Lire l'article →</span>
+            ${(!item.isDefault && isAdmin) ? `<button class="admin-item-delete" data-id="${escapeHtml(item.id)}">🗑 Supprimer</button>` : ""}
+          </div>
+        `;
+        card.addEventListener("click", (e) => {
+          if(e.target.classList.contains("admin-item-delete")) return;
+          openDetailModal(item, "news");
+        });
+        newsGrid.appendChild(card);
+      });
+    }
+
+    // 2. CINÉMA (Affiches rectangulaires verticales 2:3 : Films ajoutés par Admin + Sorties 2026)
+    const cinemaGrid = document.getElementById("cinema-grid");
+    if(cinemaGrid){
+      const allMovies = customItems.filter(i => i.type === "cinema").concat(DEFAULT_MOVIES);
+      cinemaGrid.innerHTML = "";
+      allMovies.forEach(movie => {
+        const posterImg = movie.posterUrl || (movie.posterFileId ? `/api/files/${movie.posterFileId}?inline=1` : "");
+        const artClass = movie.artClass || "art-doomsday";
+        const emblemText = movie.emblem || (movie.title || "FILM").slice(0, 6).toUpperCase();
+
+        const card = document.createElement("article");
+        card.className = "poster-card";
+        card.innerHTML = `
+          <div class="poster-bg ${posterImg ? "" : artClass}">
+            ${posterImg ? `<img src="${escapeHtml(posterImg)}" alt="${escapeHtml(movie.title)}" loading="lazy">` : `<div class="poster-emblem">${escapeHtml(emblemText)}</div>`}
+          </div>
+          <div class="poster-scrim"></div>
+          <div class="poster-top">
+            <span class="poster-badge">${escapeHtml(movie.badge || "EN SALLES")}</span>
+            <span class="poster-year">${escapeHtml(movie.year || "2026")}</span>
+          </div>
+          ${(!movie.isDefault && isAdmin) ? `<button class="admin-item-delete" data-id="${escapeHtml(movie.id)}">🗑 Supprimer</button>` : ""}
+          <div class="poster-info">
+            <h3>${escapeHtml(movie.title)}</h3>
+            <span class="poster-genre">${escapeHtml(movie.format || "Cinéma")}</span>
+            <p class="poster-desc-mini">${escapeHtml(movie.desc)}</p>
+          </div>
+        `;
+        card.addEventListener("click", (e) => {
+          if(e.target.classList.contains("admin-item-delete")) return;
+          openDetailModal(movie, "cinema");
+        });
+        cinemaGrid.appendChild(card);
+      });
+    }
+
+    // 3. PROJETS PERSONNALISÉS
+    const pContainer = document.getElementById("custom-projects-container");
+    if(pContainer){
+      pContainer.innerHTML = "";
+      customItems.filter(i => i.type === "project").forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card show";
+        card.innerHTML = `
+          <div class="art a1"><span class="tag">${escapeHtml(item.cat || "Projet")}</span><b>${escapeHtml((item.title || "PR").substring(0,3).toUpperCase())}</b></div>
+          <div class="body">
+            <h3>${escapeHtml(item.title)} <em>${escapeHtml(item.year || "2026")}</em></h3>
+            <p>${escapeHtml(item.desc)}</p>
+            <span class="mono">${escapeHtml(item.tech || "Cloud · Code")}</span>
+            ${isAdmin ? `<button class="admin-item-delete" data-id="${escapeHtml(item.id)}">🗑 Supprimer</button>` : ""}
           </div>
         `;
         pContainer.appendChild(card);
-      } else if(item.type === "cinema" && cContainer){
+      });
+    }
+
+    // 4. FICHIERS PERSONNALISÉS (Téléchargement direct Cloudflare)
+    const fContainer = document.getElementById("custom-files-container");
+    if(fContainer){
+      fContainer.innerHTML = "";
+      customItems.filter(i => i.type === "file").forEach(item => {
+        const dlHref = item.fileId ? `/api/files/${encodeURIComponent(item.fileId)}` : (item.link || "#");
+        const sizeLabel = item.fileSize ? ` · ${formatBytes(item.fileSize)}` : "";
+        const card = document.createElement("div");
+        card.className = "card show";
         card.innerHTML = `
-          <div class="art a6"><span class="tag">${escapeHtml(item.format || 'Cinéma')}</span><b>CINE</b></div>
+          <div class="art a3"><span class="tag">${escapeHtml(item.fileType || "Fichier")}</span><b>${escapeHtml((item.fileType || "DL").substring(0,4).toUpperCase())}</b></div>
           <div class="body">
-            <h3>${escapeHtml(item.title)} <em>${escapeHtml(item.year || '2026')}</em></h3>
+            <h3>${escapeHtml(item.title)} <em>${escapeHtml(item.year || "2026")}</em></h3>
             <p>${escapeHtml(item.desc)}</p>
-            ${item.link ? `<a class="dl-action" href="${escapeHtml(item.link)}" target="_blank">▶ Voir la réalisation</a>` : ''}
-            ${deleteBtnHtml}
-          </div>
-        `;
-        cContainer.appendChild(card);
-      } else if(item.type === "file" && fContainer){
-        card.innerHTML = `
-          <div class="art a3"><span class="tag">${escapeHtml(item.fileType || 'Fichier')}</span><b>DL</b></div>
-          <div class="body">
-            <h3>${escapeHtml(item.title)}</h3>
-            <p>${escapeHtml(item.desc)}</p>
-            <a class="dl-action" href="${escapeHtml(item.link || '#')}" download>⬇ Télécharger le fichier</a>
-            ${deleteBtnHtml}
+            <span class="mono">${escapeHtml(item.fileName || "Document")}${escapeHtml(sizeLabel)}</span>
+            <a class="dl-action" href="${escapeHtml(dlHref)}" download="${escapeHtml(item.fileName || item.title)}">⬇ Télécharger</a>
+            ${isAdmin ? `<button class="admin-item-delete" data-id="${escapeHtml(item.id)}">🗑 Supprimer</button>` : ""}
           </div>
         `;
         fContainer.appendChild(card);
-      }
-    });
+      });
+    }
 
+    // Attacher actions de suppression admin
     document.querySelectorAll(".admin-item-delete").forEach(btn => {
       btn.addEventListener("click", async (e) => {
         e.stopPropagation();
         const id = btn.getAttribute("data-id");
-        if(confirm("Supprimer cet élément ?")){
-          let current = getLocalItems().filter(i => i.id !== id);
-          saveLocalItems(current);
-          const token = sessionStorage.getItem("auberson_admin_token");
+        if(!confirm("Supprimer cet élément sur tous les appareils ?")) return;
+        const remaining = getLocalItems().filter(i => i.id !== id);
+        saveLocalItems(remaining);
+        const token = sessionStorage.getItem("auberson_admin_token");
+        if(token && kvBound){
           try {
             await fetch("/api/items/" + encodeURIComponent(id), {
               method: "DELETE",
               headers: { "Authorization": "Bearer " + token }
             });
-          } catch(err){}
-          renderItems(current);
+          } catch{}
         }
+        renderAll(remaining);
       });
     });
   }
 
-  function escapeHtml(str){
-    if(!str) return "";
-    return String(str).replace(/[&<>"']/g, function(m){
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+  // FILTRES ACTUALITÉS
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeNewsFilter = btn.getAttribute("data-filter") || "all";
+      renderAll(getLocalItems());
     });
+  });
+
+  // MODAL DÉTAIL (FILM OU ACTUALITÉ)
+  const detailModal = document.getElementById("detail-modal");
+  const detailTitle = document.getElementById("detail-modal-title");
+  const detailBody = document.getElementById("detail-modal-body");
+  document.getElementById("detail-modal-close").addEventListener("click", () => detailModal.classList.remove("active"));
+  detailModal.addEventListener("click", (e) => { if(e.target === detailModal) detailModal.classList.remove("active"); });
+
+  function openDetailModal(item, kind){
+    if(kind === "cinema"){
+      const posterImg = item.posterUrl || (item.posterFileId ? `/api/files/${item.posterFileId}?inline=1` : "");
+      detailTitle.textContent = "🎬 " + (item.title || "Film");
+      detailBody.innerHTML = `
+        <div class="detail-flex">
+          <div class="detail-poster ${posterImg ? "" : (item.artClass || "art-doomsday")}">
+            ${posterImg ? `<img src="${escapeHtml(posterImg)}" alt="${escapeHtml(item.title)}" style="width:100%;height:100%;object-fit:cover">` : `<div class="poster-emblem" style="padding:0;font-size:2rem">${escapeHtml(item.emblem || (item.title||"FILM").slice(0,5).toUpperCase())}</div>`}
+          </div>
+          <div>
+            <span class="admin-badge">${escapeHtml(item.badge || "EN SALLES")} · ${escapeHtml(item.year || "2026")}</span>
+            <p class="mono" style="margin-bottom:10px;color:#38bdf8">${escapeHtml(item.format || "Cinéma")}</p>
+            <p style="color:#e2e8f0;font-size:.95rem;line-height:1.55">${escapeHtml(item.desc || "Aucune description.")}</p>
+            ${item.link ? `<a class="cta" href="${escapeHtml(item.link)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:16px">▶ Voir la bande-annonce / fiche</a>` : ""}
+          </div>
+        </div>
+      `;
+    } else {
+      const imgUrl = item.posterUrl || item.imageUrl || (item.posterFileId ? `/api/files/${item.posterFileId}?inline=1` : "");
+      detailTitle.textContent = "📰 Actualité";
+      detailBody.innerHTML = `
+        ${imgUrl ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(item.title)}" style="width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:14px">` : ""}
+        <span class="admin-badge">${escapeHtml((item.category || "Tech").toUpperCase())} · ${escapeHtml(item.date || "Déc. 2026")}</span>
+        <h3 style="font-size:1.3rem;margin-bottom:12px;text-transform:none">${escapeHtml(item.title)}</h3>
+        <p style="color:#e2e8f0;font-size:.96rem;line-height:1.6">${escapeHtml(item.desc)}</p>
+      `;
+    }
+    detailModal.classList.add("active");
   }
 
-  fetchCloudflareItems();
-
-  const modal = document.getElementById("admin-modal");
-  const openNavBtn = document.getElementById("nav-admin-link");
-  const openFooterBtn = document.getElementById("footer-admin-btn");
-  const closeBtn = document.getElementById("admin-modal-close");
+  // ===== ADMINISTRATION =====
+  const adminModal = document.getElementById("admin-modal");
   const loginView = document.getElementById("admin-login-view");
   const dashboardView = document.getElementById("admin-dashboard-view");
-  const loginBtn = document.getElementById("admin-login-btn");
-  const logoutBtn = document.getElementById("admin-logout-btn");
-  const codeInput = document.getElementById("admin-code");
-  const nameInput = document.getElementById("admin-name");
   const errorMsg = document.getElementById("admin-login-error");
 
   function openAdminModal(){
-    modal.classList.add("active");
+    adminModal.classList.add("active");
     if(sessionStorage.getItem("auberson_admin_logged") === "true"){
       loginView.style.display = "none";
       dashboardView.style.display = "block";
+      document.getElementById("admin-active-user").textContent = sessionStorage.getItem("auberson_admin_name") || "Nicaisse Auberson";
+      updateKvBanner();
     } else {
       loginView.style.display = "block";
       dashboardView.style.display = "none";
     }
   }
-  function closeAdminModal(){
-    modal.classList.remove("active");
-  }
+  function closeAdminModal(){ adminModal.classList.remove("active"); }
 
-  if(openNavBtn) openNavBtn.addEventListener("click", (e) => { e.preventDefault(); openAdminModal(); });
-  if(openFooterBtn) openFooterBtn.addEventListener("click", (e) => { e.preventDefault(); openAdminModal(); });
-  if(closeBtn) closeBtn.addEventListener("click", closeAdminModal);
-  modal.addEventListener("click", (e) => { if(e.target === modal) closeAdminModal(); });
-
-  // Raccourci clavier administrateur : Ctrl + Alt + A
-  document.addEventListener("keydown", (e) => {
-    if(e.ctrlKey && e.altKey && e.key.toLowerCase() === "a"){
+  ["desktop-admin-btn","mobile-admin-quick","nav-admin-link","footer-admin-btn"].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.addEventListener("click", (e) => {
+      e.preventDefault();
+      const mw = document.querySelector(".mwrap");
+      if(mw) mw.classList.remove("open");
       openAdminModal();
-    }
+    });
+  });
+  document.getElementById("admin-modal-close").addEventListener("click", closeAdminModal);
+  adminModal.addEventListener("click", (e) => { if(e.target === adminModal) closeAdminModal(); });
+  document.addEventListener("keydown", (e) => {
+    if(e.ctrlKey && e.altKey && e.key.toLowerCase() === "a") openAdminModal();
+    if(e.key === "Escape"){ closeAdminModal(); detailModal.classList.remove("active"); }
   });
 
-  loginBtn.addEventListener("click", async () => {
-    const code = codeInput.value.trim();
-    const name = nameInput.value.trim() || "Nicaisse Auberson";
-
+  // Connexion Admin
+  document.getElementById("admin-login-btn").addEventListener("click", async () => {
+    const code = document.getElementById("admin-code").value.trim();
+    const name = document.getElementById("admin-name").value.trim() || "Nicaisse Auberson";
     if(!code){
       errorMsg.textContent = "Veuillez entrer votre code d'accès.";
       errorMsg.style.display = "block";
       return;
     }
-
     try {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, code })
       });
-
       if(res.ok){
         const data = await res.json();
+        kvBound = Boolean(data.kvBound);
         sessionStorage.setItem("auberson_admin_logged", "true");
         sessionStorage.setItem("auberson_admin_token", data.token);
         sessionStorage.setItem("auberson_admin_name", data.name);
-        document.getElementById("admin-active-user").textContent = data.name;
-        loginView.style.display = "none";
-        dashboardView.style.display = "block";
+        openAdminModal();
         errorMsg.style.display = "none";
-        renderItems(getLocalItems());
+        renderAll(getLocalItems());
         return;
       }
-    } catch(err){}
-
-    if(code === "2026" || code.toLowerCase() === "auberson2026"){
-      sessionStorage.setItem("auberson_admin_logged", "true");
-      sessionStorage.setItem("auberson_admin_name", name);
-      document.getElementById("admin-active-user").textContent = name;
-      loginView.style.display = "none";
-      dashboardView.style.display = "block";
-      errorMsg.style.display = "none";
-      renderItems(getLocalItems());
-    } else {
-      errorMsg.textContent = "Code d'accès incorrect. Veuillez réessayer.";
+      const errData = await res.json().catch(() => ({}));
+      errorMsg.textContent = errData.error || "Code d'accès incorrect.";
       errorMsg.style.display = "block";
+    } catch {
+      if(code === "2026" || code.toLowerCase() === "auberson2026"){
+        sessionStorage.setItem("auberson_admin_logged", "true");
+        sessionStorage.setItem("auberson_admin_name", name);
+        openAdminModal();
+        errorMsg.style.display = "none";
+        renderAll(getLocalItems());
+      } else {
+        errorMsg.textContent = "Code d'accès incorrect.";
+        errorMsg.style.display = "block";
+      }
     }
   });
 
-  logoutBtn.addEventListener("click", () => {
+  document.getElementById("admin-logout-btn").addEventListener("click", () => {
     sessionStorage.removeItem("auberson_admin_logged");
     sessionStorage.removeItem("auberson_admin_token");
     loginView.style.display = "block";
     dashboardView.style.display = "none";
-    renderItems(getLocalItems());
+    renderAll(getLocalItems());
   });
 
+  // Onglets Admin
   document.querySelectorAll(".admin-tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
@@ -733,231 +1231,415 @@ textarea.form-control{resize:vertical;min-height:75px}
     });
   });
 
-  async function pushNewItem(itemData){
-    itemData.id = "item_" + Date.now();
-    itemData.createdAt = new Date().toISOString();
+  // Prévisualisation des noms de fichiers choisis
+  function bindFilePreview(inputId, labelId, autoFillTitleId, autoFillTypeId){
+    const inp = document.getElementById(inputId);
+    const lbl = document.getElementById(labelId);
+    if(!inp || !lbl) return;
+    inp.addEventListener("change", () => {
+      const f = inp.files && inp.files[0];
+      if(!f){ lbl.textContent = "Aucun fichier sélectionné"; return; }
+      lbl.textContent = `${f.name} (${formatBytes(f.size)})`;
+      if(autoFillTitleId){
+        const tEl = document.getElementById(autoFillTitleId);
+        if(tEl && !tEl.value.trim()) tEl.value = f.name.replace(/\.[^.]+$/, "");
+      }
+      if(autoFillTypeId){
+        const extEl = document.getElementById(autoFillTypeId);
+        const ext = (f.name.split(".").pop() || "").toUpperCase();
+        if(extEl && !extEl.value.trim() && ext) extEl.value = ext;
+      }
+    });
+  }
+  bindFilePreview("c-poster-file", "c-poster-name");
+  bindFilePreview("n-img-file", "n-img-name");
+  bindFilePreview("f-upload-input", "f-upload-name", "f-title", "f-type");
 
-    const items = getLocalItems();
-    items.unshift(itemData);
-    saveLocalItems(items);
-    renderItems(items);
-
+  // Upload d'un fichier réel vers Cloudflare KV (/api/upload)
+  async function uploadFileToCloudflare(file){
     const token = sessionStorage.getItem("auberson_admin_token");
-    try {
-      await fetch("/api/items", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + token
-        },
-        body: JSON.stringify(itemData)
-      });
-    } catch(err){
-      console.log("Sauvegardé localement.");
+    if(!token) throw new Error("Session expirée. Reconnectez-vous.");
+    const form = new FormData();
+    form.append("file", file);
+    const res = await fetch("/api/upload", {
+      method: "POST",
+      headers: { "Authorization": "Bearer " + token },
+      body: form
+    });
+    const data = await res.json();
+    if(!res.ok || !data.success){
+      throw new Error(data.error || "Erreur lors de l'envoi du fichier.");
     }
-
-    alert("Contenu publié avec succès sur votre site !");
-    closeAdminModal();
+    return data;
   }
 
-  document.getElementById("btn-add-project").addEventListener("click", () => {
+  // Enregistrer un item sur Cloudflare KV + mise à jour UI
+  async function publishItem(itemData, btn){
+    const origText = btn ? btn.textContent : "";
+    if(btn){ btn.disabled = true; btn.textContent = "Publication en cours..."; }
+
+    try {
+      const token = sessionStorage.getItem("auberson_admin_token");
+      if(token && kvBound){
+        const res = await fetch("/api/items", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+          body: JSON.stringify(itemData)
+        });
+        const data = await res.json();
+        if(res.ok && data.success){
+          const updated = Array.isArray(data.items) ? data.items : [data.item, ...getLocalItems()];
+          saveLocalItems(updated);
+          renderAll(updated);
+          alert("✅ Publié sur Cloudflare ! Visible immédiatement sur tous les appareils.");
+          closeAdminModal();
+          return;
+        }
+        throw new Error(data.error || "Erreur Cloudflare.");
+      } else {
+        // Mode local si KV pas encore lié
+        itemData.id = "local_" + Date.now();
+        const items = getLocalItems();
+        items.unshift(itemData);
+        saveLocalItems(items);
+        renderAll(items);
+        alert("Ajouté sur cet appareil (liez PORTFOLIO_KV dans Cloudflare pour synchroniser tous les autres appareils).");
+        closeAdminModal();
+      }
+    } catch(err){
+      alert("Erreur : " + err.message);
+    } finally {
+      if(btn){ btn.disabled = false; btn.textContent = origText; }
+    }
+  }
+
+  // 1. Publier un Film (Cinéma vertical)
+  document.getElementById("btn-add-cinema").addEventListener("click", async function(){
+    const title = document.getElementById("c-title").value.trim();
+    if(!title) return alert("Veuillez indiquer le titre du film.");
+
+    let posterFileId = null;
+    let posterUrl = document.getElementById("c-poster-url").value.trim();
+    const posterFile = document.getElementById("c-poster-file").files[0];
+
+    if(posterFile){
+      if(kvBound){
+        this.disabled = true;
+        this.textContent = "Envoi de l'affiche...";
+        try {
+          const up = await uploadFileToCloudflare(posterFile);
+          posterFileId = up.fileId;
+        } catch(err){
+          this.disabled = false;
+          this.textContent = "Publier le film sur tous les appareils";
+          return alert("Erreur envoi affiche : " + err.message);
+        }
+      } else {
+        // Fallback DataURL local pour aperçu immédiat si < 1.5 Mo
+        if(posterFile.size < 1500000){
+          posterUrl = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(posterFile); });
+        }
+      }
+    }
+
+    const styles = ["art-doomsday","art-dune3","art-spiderman","art-hungergames","art-odyssey","art-hailmary"];
+    await publishItem({
+      type: "cinema",
+      title,
+      year: document.getElementById("c-year").value.trim() || "2026",
+      badge: document.getElementById("c-badge").value.trim() || "EN SALLES",
+      format: document.getElementById("c-format").value.trim() || "Cinéma",
+      desc: document.getElementById("c-desc").value.trim(),
+      link: document.getElementById("c-link").value.trim(),
+      posterUrl,
+      posterFileId,
+      artClass: styles[Math.floor(Math.random() * styles.length)],
+      emblem: title.slice(0, 6).toUpperCase()
+    }, this);
+
+    document.getElementById("c-title").value = "";
+    document.getElementById("c-desc").value = "";
+    document.getElementById("c-poster-url").value = "";
+    document.getElementById("c-poster-file").value = "";
+    document.getElementById("c-poster-name").textContent = "Aucun fichier sélectionné";
+  });
+
+  // 2. Publier une Actualité
+  document.getElementById("btn-add-news").addEventListener("click", async function(){
+    const title = document.getElementById("n-title").value.trim();
+    if(!title) return alert("Veuillez indiquer le titre de l'actualité.");
+
+    let posterFileId = null;
+    let imageUrl = "";
+    const imgFile = document.getElementById("n-img-file").files[0];
+
+    if(imgFile){
+      if(kvBound){
+        this.disabled = true;
+        this.textContent = "Envoi de l'image...";
+        try {
+          const up = await uploadFileToCloudflare(imgFile);
+          posterFileId = up.fileId;
+        } catch(err){
+          this.disabled = false;
+          this.textContent = "Publier l'actualité à l'entrée du site";
+          return alert("Erreur envoi image : " + err.message);
+        }
+      } else if(imgFile.size < 1500000){
+        imageUrl = await new Promise(r => { const rd = new FileReader(); rd.onload = () => r(rd.result); rd.readAsDataURL(imgFile); });
+      }
+    }
+
+    await publishItem({
+      type: "news",
+      category: document.getElementById("n-cat").value,
+      title,
+      date: document.getElementById("n-date").value.trim() || "Déc. 2026",
+      desc: document.getElementById("n-desc").value.trim(),
+      posterFileId,
+      imageUrl
+    }, this);
+
+    document.getElementById("n-title").value = "";
+    document.getElementById("n-desc").value = "";
+    document.getElementById("n-img-file").value = "";
+    document.getElementById("n-img-name").textContent = "Aucune image sélectionnée";
+  });
+
+  // 3. Publier n'importe quel Fichier (Upload réel vers Cloudflare)
+  document.getElementById("btn-add-file").addEventListener("click", async function(){
+    const fileInput = document.getElementById("f-upload-input");
+    const chosenFile = fileInput.files && fileInput.files[0];
+    const extLink = document.getElementById("f-link").value.trim();
+    const title = document.getElementById("f-title").value.trim() || (chosenFile ? chosenFile.name : "");
+
+    if(!title) return alert("Veuillez choisir un fichier ou renseigner un nom.");
+    if(!chosenFile && !extLink) return alert("Veuillez sélectionner un fichier à envoyer ou fournir un lien.");
+
+    let fileId = null;
+    let fileName = chosenFile ? chosenFile.name : title;
+    let fileSize = chosenFile ? chosenFile.size : 0;
+    let link = extLink;
+
+    if(chosenFile){
+      if(!kvBound){
+        return alert("Pour héberger et télécharger n'importe quel fichier sur tous les appareils, liez d'abord l'espace KV PORTFOLIO_KV sur Cloudflare Pages (voir l'avertissement jaune ci-dessus).");
+      }
+      this.disabled = true;
+      this.textContent = "Téléversement sur Cloudflare...";
+      try {
+        const up = await uploadFileToCloudflare(chosenFile);
+        fileId = up.fileId;
+        fileName = up.name;
+        fileSize = up.size;
+      } catch(err){
+        this.disabled = false;
+        this.textContent = "Envoyer et publier le fichier";
+        return alert("Erreur upload : " + err.message);
+      }
+    }
+
+    await publishItem({
+      type: "file",
+      title,
+      year: "2026",
+      fileType: document.getElementById("f-type").value.trim() || (fileName.split(".").pop() || "DOC").toUpperCase(),
+      desc: document.getElementById("f-desc").value.trim() || "Fichier mis à disposition sur Outlook Studio.",
+      fileId,
+      fileName,
+      fileSize,
+      link
+    }, this);
+
+    document.getElementById("f-title").value = "";
+    document.getElementById("f-type").value = "";
+    document.getElementById("f-desc").value = "";
+    document.getElementById("f-link").value = "";
+    fileInput.value = "";
+    document.getElementById("f-upload-name").textContent = "Aucun fichier sélectionné";
+  });
+
+  // 4. Publier un Projet
+  document.getElementById("btn-add-project").addEventListener("click", async function(){
     const title = document.getElementById("p-title").value.trim();
     if(!title) return alert("Veuillez renseigner un titre de projet.");
-    pushNewItem({
+    await publishItem({
       type: "project",
-      title: title,
+      title,
       year: document.getElementById("p-year").value.trim() || "2026",
       cat: document.getElementById("p-cat").value.trim() || "Projet",
       desc: document.getElementById("p-desc").value.trim(),
       tech: document.getElementById("p-tech").value.trim() || "Code & Cloud"
-    });
+    }, this);
     document.getElementById("p-title").value = "";
     document.getElementById("p-desc").value = "";
   });
 
-  document.getElementById("btn-add-cinema").addEventListener("click", () => {
-    const title = document.getElementById("c-title").value.trim();
-    if(!title) return alert("Veuillez renseigner un titre pour l'œuvre cinéma.");
-    pushNewItem({
-      type: "cinema",
-      title: title,
-      format: document.getElementById("c-format").value.trim() || "3D & Vidéo",
-      desc: document.getElementById("c-desc").value.trim(),
-      link: document.getElementById("c-link").value.trim()
-    });
-    document.getElementById("c-title").value = "";
-    document.getElementById("c-desc").value = "";
-  });
-
-  document.getElementById("btn-add-file").addEventListener("click", () => {
-    const title = document.getElementById("f-title").value.trim();
-    if(!title) return alert("Veuillez renseigner le nom du fichier.");
-    pushNewItem({
-      type: "file",
-      title: title,
-      fileType: document.getElementById("f-type").value.trim() || "Fichier",
-      desc: document.getElementById("f-desc").value.trim(),
-      link: document.getElementById("f-link").value.trim() || "#"
-    });
-    document.getElementById("f-title").value = "";
-    document.getElementById("f-desc").value = "";
-  });
-
-  document.getElementById("btn-update-status").addEventListener("click", async () => {
-    const txt = document.getElementById("s-text").value.trim();
-    const loc = document.getElementById("s-loc").value.trim();
-    if(txt) document.getElementById("live-status-text").textContent = txt;
-    if(loc) document.getElementById("live-location-text").textContent = loc;
-    
+  // 5. Statut
+  document.getElementById("btn-update-status").addEventListener("click", async function(){
+    const text = document.getElementById("s-text").value.trim();
+    const location = document.getElementById("s-loc").value.trim();
+    if(text) document.getElementById("live-status-text").textContent = text;
+    if(location) document.getElementById("live-location-text").textContent = location;
     const token = sessionStorage.getItem("auberson_admin_token");
-    try {
-      await fetch("/api/status", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
-        body: JSON.stringify({ text: txt, location: loc })
-      });
-    } catch(err){}
-
+    if(token && kvBound){
+      try {
+        await fetch("/api/status", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": "Bearer " + token },
+          body: JSON.stringify({ text, location })
+        });
+      } catch{}
+    }
     alert("Statut mis à jour !");
     closeAdminModal();
   });
+
+  // Lancement synchronisation initiale
+  syncFromCloudflare();
 })();
 </script>
 
-<!-- MOTEUR LIQUID GLASS UNIVERSEL (ORDINATEURS ET MOBILES) -->
+<!-- ===== MOTEUR LIQUID GLASS COMPATIBLE TOUS TÉLÉPHONES & NAVIGATEURS ===== -->
 <script>
 function initGlass(root){
   root = root || document;
-  var NS = 'http://www.w3.org/2000/svg', n = 0;
-  var holder = document.getElementById('glass-defs');
-  if(!holder){
-    holder = document.createElementNS(NS, 'svg');
-    holder.id = 'glass-defs';
-    holder.setAttribute('width', '0');
-    holder.setAttribute('height', '0');
-    holder.style.cssText = 'position:absolute;pointer-events:none';
-    document.body.appendChild(holder);
-  }
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  // L'attribut CSS backdrop-filter: url(#svgFilter) n'est supporté nativement que sur Blink/Chromium hors iOS.
+  // Sur Safari (iOS/macOS) et Firefox, appliquer url(#...) casserait tout le flou ! Ils utilisent donc le Liquid Glass CSS pur haute définition.
+  var supportsSvgBackdrop = !isIOS && /Chrome\//.test(ua) && !/Firefox\//.test(ua) && typeof window.chrome !== "undefined";
 
-  function map(w, h, r, bezel){
-    var c = document.createElement('canvas');
-    c.width = w; c.height = h;
-    var x = c.getContext('2d');
-    if(!x) return null;
-    var d = x.createImageData(w, h), p = d.data;
-    for(var j=0; j<h; j++) for(var i=0; i<w; i++){
-      var qx = Math.abs(i - w/2) - (w/2 - r);
-      var qy = Math.abs(j - h/2) - (h/2 - r);
-      var ox = Math.max(qx, 0), oy = Math.max(qy, 0), o = Math.hypot(ox, oy);
-      var depth = -(o + Math.min(Math.max(qx, qy), 0) - r);
-      var k = (j*w + i)*4, R = 128, G = 128;
-      if(depth >= 0 && depth < bezel){
-        var t = 1 - depth/bezel, m = t*t*t;
-        var sx = i < w/2 ? -1 : 1, sy = j < h/2 ? -1 : 1, nx, ny;
-        if(qx > 0 && qy > 0){ nx = sx*ox/o; ny = sy*oy/o; }
-        else if(qx > qy){ nx = sx; ny = 0; }
-        else { nx = 0; ny = sy; }
-        R = Math.round(128 - nx*m*127);
-        G = Math.round(128 - ny*m*127);
-      }
-      p[k] = R; p[k+1] = G; p[k+2] = 128; p[k+3] = 255;
+  if(supportsSvgBackdrop){
+    var NS = "http://www.w3.org/2000/svg", n = 0;
+    var holder = document.getElementById("glass-defs");
+    if(!holder){
+      holder = document.createElementNS(NS, "svg");
+      holder.id = "glass-defs";
+      holder.setAttribute("width", "0");
+      holder.setAttribute("height", "0");
+      holder.style.cssText = "position:absolute;pointer-events:none";
+      document.body.appendChild(holder);
     }
-    x.putImageData(d, 0, 0);
-    return c.toDataURL();
-  }
 
-  function build(el){
-    var w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
-    if(!w || !h) return;
-    var r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || h/2, h/2);
-    var id = el.dataset.gid || ('lg' + (++n));
-    el.dataset.gid = id;
-    var old = document.getElementById(id);
-    if(old) old.remove();
-
-    var dataUrl = map(w, h, r, Math.min(26, h/2));
-    if(dataUrl){
-      var f = document.createElementNS(NS, 'filter');
-      f.id = id;
-      f.setAttribute('x', '0'); f.setAttribute('y', '0');
-      f.setAttribute('width', w); f.setAttribute('height', h);
-      f.setAttribute('filterUnits', 'userSpaceOnUse');
-      f.setAttribute('color-interpolation-filters', 'sRGB');
-      f.innerHTML = '<feImage href="' + dataUrl + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="48" xChannelSelector="R" yChannelSelector="G"/>';
-      holder.appendChild(f);
-      el.style.backdropFilter = el.style.webkitBackdropFilter = 'url(#' + id + ') blur(2.5px) saturate(1.9) brightness(1.1)';
-    }
-  }
-
-  var ro = window.ResizeObserver ? new ResizeObserver(function(es){ es.forEach(function(e){ build(e.target); }); }) : null;
-  root.querySelectorAll('.nav').forEach(function(el){ if(ro){ ro.observe(el); } build(el); });
-
-  // Burger mobile
-  root.querySelectorAll('.burger').forEach(function(b){
-    b.addEventListener('click', function(){
-      var w = b.closest('.mwrap');
-      var o = w.classList.toggle('open');
-      b.setAttribute('aria-expanded', o);
-      if(o){
-        var panel = w.querySelector('.panel');
-        if(panel) build(panel);
+    function map(w, h, r, bezel){
+      var c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      var x = c.getContext("2d");
+      if(!x) return null;
+      var d = x.createImageData(w, h), p = d.data;
+      for(var j = 0; j < h; j++) for(var i = 0; i < w; i++){
+        var qx = Math.abs(i - w/2) - (w/2 - r);
+        var qy = Math.abs(j - h/2) - (h/2 - r);
+        var ox = Math.max(qx, 0), oy = Math.max(qy, 0), o = Math.hypot(ox, oy);
+        var depth = -(o + Math.min(Math.max(qx, qy), 0) - r);
+        var k = (j*w + i)*4, R = 128, G = 128;
+        if(depth >= 0 && depth < bezel){
+          var t = 1 - depth/bezel, m = t*t*t;
+          var sx = i < w/2 ? -1 : 1, sy = j < h/2 ? -1 : 1, nx, ny;
+          if(qx > 0 && qy > 0){ nx = sx*ox/o; ny = sy*oy/o; }
+          else if(qx > qy){ nx = sx; ny = 0; }
+          else { nx = 0; ny = sy; }
+          R = Math.round(128 - nx*m*127);
+          G = Math.round(128 - ny*m*127);
+        }
+        p[k] = R; p[k+1] = G; p[k+2] = 128; p[k+3] = 255;
       }
+      x.putImageData(d, 0, 0);
+      return c.toDataURL();
+    }
+
+    function build(el){
+      var w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
+      if(!w || !h) return;
+      var r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || h/2, h/2);
+      var id = el.dataset.gid || ("lg" + (++n));
+      el.dataset.gid = id;
+      var old = document.getElementById(id);
+      if(old) old.remove();
+      var dataUrl = map(w, h, r, Math.min(24, h/2));
+      if(dataUrl){
+        var f = document.createElementNS(NS, "filter");
+        f.id = id;
+        f.setAttribute("x", "0"); f.setAttribute("y", "0");
+        f.setAttribute("width", w); f.setAttribute("height", h);
+        f.setAttribute("filterUnits", "userSpaceOnUse");
+        f.setAttribute("color-interpolation-filters", "sRGB");
+        f.innerHTML = '<feImage href="' + dataUrl + '" x="0" y="0" width="' + w + '" height="' + h + '" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="32" xChannelSelector="R" yChannelSelector="G"/>';
+        holder.appendChild(f);
+        el.style.backdropFilter = el.style.webkitBackdropFilter = "url(#" + id + ") blur(12px) saturate(1.9) brightness(1.08)";
+      }
+    }
+
+    var ro = window.ResizeObserver ? new ResizeObserver(function(es){ es.forEach(function(e){ build(e.target); }); }) : null;
+    root.querySelectorAll(".nav").forEach(function(el){ if(ro){ ro.observe(el); } build(el); });
+  }
+
+  // Menu burger mobile
+  root.querySelectorAll(".burger").forEach(function(b){
+    b.addEventListener("click", function(){
+      var w = b.closest(".mwrap");
+      var o = w.classList.toggle("open");
+      b.setAttribute("aria-expanded", o);
     });
   });
 
-  root.querySelectorAll('.panel a').forEach(function(a){
-    a.addEventListener('click', function(){
-      var w = a.closest('.mwrap');
+  root.querySelectorAll(".panel a").forEach(function(a){
+    a.addEventListener("click", function(){
+      var w = a.closest(".mwrap");
       if(w){
-        w.classList.remove('open');
-        var b = w.querySelector('.burger');
-        if(b) b.setAttribute('aria-expanded', 'false');
+        w.classList.remove("open");
+        var b = w.querySelector(".burger");
+        if(b) b.setAttribute("aria-expanded", "false");
       }
     });
   });
 
-  // Détection du scroll et lien actif
-  var secs = [].slice.call(document.querySelectorAll('section[id], main div[id]'));
+  // Reflet lumineux réactif au défilement & lien actif
+  var secs = [].slice.call(document.querySelectorAll("section[id], main div[id]"));
   function spy(){
-    var y = innerHeight * .38, cur = '';
+    var y = innerHeight * .36, cur = "";
     secs.forEach(function(s){
       if(s.getBoundingClientRect().top <= y) cur = s.id;
     });
-    document.querySelectorAll('.nav a:not(.logo)').forEach(function(a){
-      a.classList.toggle('on', a.getAttribute('href') === '#' + cur);
+    document.querySelectorAll(".nav a:not(.logo)").forEach(function(a){
+      a.classList.toggle("on", a.getAttribute("href") === "#" + cur);
     });
+    // Variation subtile de la brillance sur le verre lors du scroll (visible sur tous mobiles & navigateurs)
+    var shift = 35 + Math.sin(window.scrollY * 0.004) * 28;
+    document.documentElement.style.setProperty("--gx", shift.toFixed(1) + "%");
   }
-  addEventListener('scroll', spy, { passive: true });
+  addEventListener("scroll", spy, { passive: true });
   spy();
 
-  // Animation des cartes au défilement
-  var rv = document.querySelectorAll('.rv');
-  if('IntersectionObserver' in window){
+  // Révélation fluide des cartes
+  var rv = document.querySelectorAll(".rv");
+  if("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(es){
       es.forEach(function(e){
         if(e.isIntersecting){
-          e.target.style.transitionDelay = (Array.prototype.indexOf.call(rv, e.target) % 3) * 80 + 'ms';
-          e.target.classList.add('show');
+          e.target.style.transitionDelay = (Array.prototype.indexOf.call(rv, e.target) % 3) * 70 + "ms";
+          e.target.classList.add("show");
           io.unobserve(e.target);
         }
       });
-    }, { threshold: .1, rootMargin: '0px 0px -4% 0px' });
+    }, { threshold: .08, rootMargin: "0px 0px -4% 0px" });
     rv.forEach(function(el){ io.observe(el); });
   } else {
-    rv.forEach(function(el){ el.classList.add('show'); });
+    rv.forEach(function(el){ el.classList.add("show"); });
   }
 
-  document.querySelectorAll('.card').forEach(function(c){
-    c.addEventListener('pointermove', function(e){
+  document.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("pointermove", function(e){
       var r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
     }, { passive: true });
   });
 }
 
-document.addEventListener('DOMContentLoaded', function(){ initGlass(); });
-if(document.readyState !== 'loading') initGlass();
+if(document.readyState !== "loading") initGlass();
+else document.addEventListener("DOMContentLoaded", function(){ initGlass(); });
 </script>
 </body>
 </html>
